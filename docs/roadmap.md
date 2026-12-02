@@ -4,7 +4,7 @@ This is a plan, not a claim that features already work.
 
 ## Stage 1 — Foundation
 - [x] Define Debian-based 32-bit x86 target and Debian support constraint.
-- [x] Establish black/white/green visual direction.
+- [x] Establish classic black/white/Debian-red visual direction.
 - [x] Add architecture, website and guide manuscript.
 - [x] Define C/Rust/shell performance policy.
 - [ ] Confirm reproducible build environment.
@@ -18,8 +18,9 @@ This is a plan, not a claim that features already work.
 ## Stage 3 — Performance-first desktop
 - [x] Define the lightweight X.Org/Openbox/Tint2/PCManFM/LXTerminal package list (image not yet built).
 - [x] Configure no compositor, disable GTK animations, and set lightweight desktop autostart defaults.
-- [x] Add a minimal Openbox autostart, Tint2 panel, desktop menu and LightDM session defaults. 
-- [x] Add Obconf and LXAppearance for basic user customization. 
+- [x] Add a minimal Openbox autostart, Tint2 panel, desktop menu and LightDM session defaults.
+- [x] Add Obconf and LXAppearance for basic user customization.
+- [x] Apply near-black panel styling with Debian-red active-task accents.
 - [ ] Audit startup services and duplicate daemons.
 - [ ] Test on low-RAM physical hardware.
 
@@ -28,9 +29,10 @@ This is a plan, not a claim that features already work.
 - [x] Add Rust architecture/report utility source.
 - [x] Add shell-based read-only performance snapshot.
 - [x] Add read-only system/hardware report and interactive administrator-only update helper.
-- [x] Add optional Synaptic software manager launcher and separate optional package profile. 
+- [x] Add optional Synaptic software manager launcher and separate optional package profile.
 - [x] Add desktop launchers for software manager, system report and package updates.
-- [x] Start NetworkManager tray and lightweight PolicyKit authentication agent. 
+- [x] Start NetworkManager tray and lightweight PolicyKit authentication agent.
+- [x] Add a read-only PAE and hardware suitability check.
 - [ ] Cross-build all binaries for supported i386.
 - [ ] Add compilation and runtime tests.
 
@@ -38,7 +40,6 @@ This is a plan, not a claim that features already work.
 - [x] Add opt-in web, office, media and development package profiles (package availability still needs i386 build verification).
 - [x] Add a settings centre, home-directory backup helper and read-only recovery diagnostics.
 - [x] Add a helper to enable optional profiles without editing package lists manually.
-- [x] Check selected application package entries against Debian Bookworm i386 package listings.
 - [ ] Resolve all complete profiles in live-build and test the installed applications.
 - [ ] Verify every package exists for Bookworm i386.
 
@@ -54,12 +55,19 @@ This is a plan, not a claim that features already work.
 - [ ] Publish verified hardware compatibility results.
 
 ## Stage 7 — Website and manual
-- [x] Initial website and manual manuscript.
 - [x] Expand the user manual into 61 practical chapters across four parts.
 - [x] Add a dedicated documentation page and companion technical references.
 - [x] Add conceptual system, installation-safety and profile-flow diagrams.
+- [x] Expand website explanations of desktop, utilities, hardware limits and release status.
 - [ ] Typeset the manual as a PDF and verify the actual 50–60-page count.
 - [ ] Capture genuine screenshots from a built and tested ISO; do not use mock screenshots.
 - [x] Publish documentation and support links; publish download pages only after a real release exists.
+
+## Stage 8 — Integration and quality
+- [x] Synchronize the main and mirrored desktop package lists.
+- [x] Add a hardware suitability report that clearly identifies the PAE requirement.
+- [x] Align website, documentation and desktop accent colours with the black/white/Debian-red identity.
+- [ ] Expand automated integration tests and run them in CI.
+- [ ] Build and boot-test the first complete ISO.
 
 A feature is complete only when implemented, tested and documented accurately.
