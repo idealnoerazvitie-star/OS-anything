@@ -1,41 +1,67 @@
 # OS-anything
 
-A lightweight, free and open-source Debian-based Linux distribution for older computers.
+A lightweight, free and open-source Debian-based Linux distribution project for older computers.
 
 **Status: early development. No stable installable ISO is available yet.**
 
 ## Goals
-- Target legacy 32-bit x86 (i386) computers first.
-- Use Debian packages and tools.
-- Keep the base small; make heavier applications optional.
-- Classic black, white and green design.
-- Performance-first: minimal services, low idle memory and responsive applications.
-- C for small low-level utilities, Rust for safe standalone tools, shell for orchestration.
-- Publish source, website and a comprehensive manual.
+- Target legacy 32-bit x86 (i386) computers first, while documenting CPU and hardware limits.
+- Use Debian packages and familiar Linux tools rather than reinventing the kernel.
+- Keep the default installation small; offer heavier applications as opt-in profiles.
+- Use a classic **black, white and Debian-red** visual identity.
+- Prefer a simple Openbox desktop, few background services and no default compositor.
+- Provide useful maintenance tools for system information, settings, backup and read-only recovery diagnostics.
+- Publish source code, a website, a beginner manual and transparent test results.
 
-## Debian/i386 constraint
-Debian 13 no longer provides an official kernel or installer for 32-bit-only i386 computers. The initial legacy edition plans to use Debian 12 Bookworm i386 and needs a security-maintenance plan. See https://www.debian.org/ports/i386/.
+## Desktop and appearance
+The planned desktop uses X.Org, Openbox, Tint2, PCManFM, LXTerminal and Mousepad. The panel uses a near-black background with Debian-red active-window accents. GTK applications use the dark Adwaita theme by default; Openbox and GTK settings can be customized with the included settings tools.
 
-No OS can guarantee perfect operation on every computer. Hardware and workload matter.
+Default keyboard shortcuts:
+- **Super + Enter** — terminal
+- **Super + E** — file manager
+- **Super + Escape** — Openbox application menu
+- **Alt + F4** — close the focused window
 
-## Code
-- src/ — C utilities
-- rust/ — Rust tools
-- scripts/ — POSIX shell helpers
-- profiles/ — opt-in package bundles
-- docs/performance.md — performance engineering policy
-- docs/architecture.md — system architecture
-- docs/roadmap.md — development stages
-- docs/user-guide.md — expanded 61-chapter manual index
-- docs/manual/ — four manual parts and conceptual diagrams
-- docs/release-checklist.md — safe installation and release testing
-- docs/hardware-compatibility.md — tested hardware matrix
-- docs/releases/0.1.0-template.md — release notes template
-- website/ — project website and documentation portal
+The desktop configuration is present in the source tree, but the actual desktop still needs to be tested from a built ISO.
 
-The desktop includes a NetworkManager tray applet, read-only system reporting, an interactive administrator-only APT update helper, a small settings centre, home-directory backup and read-only recovery diagnostics. Optional web, office, media, development and management tools are separated into package profiles under `profiles/`. Synaptic and other larger management tools are available as an opt-in package profile. A first Debian 12 i386 live-build configuration and package lists are now present. The ISO has not yet been built or boot-tested. Stage 6 adds preflight checks, static tests, release checksum generation and documentation; it does not establish that the installer or GRUB works. GitHub Actions runs static checks on pushes and pull requests. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
+## Included project utilities
+- **System report** — read-only CPU, memory, kernel, uptime and system information.
+- **Hardware check** — reports CPU architecture, PAE capability, memory and filesystem space; it does not change hardware or partitions.
+- **Settings centre** — opens available appearance, window, display, network and audio tools; some tools are optional.
+- **Home backup** — creates and verifies a compressed archive of the user's home directory. It does not encrypt the archive.
+- **Recovery diagnostics** — read-only filesystem, block-device, systemd, journal and network information.
+- **Update helper** — runs APT metadata refresh and interactive package upgrades with administrator privileges.
 
+Optional profiles under `profiles/` cover web, office, media, development and additional administration tools. They are not installed in the default image unless explicitly enabled.
 
-## User manual and website
+## Debian and i386 constraint
+Debian 13 no longer provides the regular kernel and installer path needed for 32-bit-only i386 PCs. The initial legacy edition is configured for Debian 12 Bookworm i386 with the `686-pae` kernel flavour. **A PAE-capable CPU is required.** Some very old 32-bit processors are therefore not supported by this configuration.
 
-The expanded beginner manual contains 61 chapters in four parts. Start at [docs/user-guide.md](docs/user-guide.md), or open the [website documentation portal](website/docs.html). The manual covers safe preparation, the planned desktop, applications, APT, backups, security and recovery. It is a development-edition manual, not evidence that the installer or every described component has passed runtime testing. Genuine screenshots are intentionally deferred until a bootable ISO and desktop have been tested. A print-ready PDF and verified 50–60-page pagination remain outstanding.
+The project still needs a security-maintenance and migration plan for its Debian 12 base. No OS can guarantee perfect operation on every computer; graphics, wireless, sound and other hardware require testing.
+
+## Repository layout
+- `src/` — small C utilities
+- `rust/` — optional standalone Rust tools
+- `scripts/` — POSIX shell build, test and maintenance helpers
+- `profiles/` — opt-in package bundles
+- `config/` — live-build package lists and desktop configuration
+- `docs/` — architecture, roadmap, compatibility and release notes
+- `docs/manual/` — four parts of the 61-chapter user manual
+- `website/` — project website and documentation portal
+
+## Testing and release status
+Static checks can validate shell syntax, XML, package-list synchronization and selected read-only utilities. They cannot prove that package resolution, the installer, GRUB, graphics, networking or a physical computer works.
+
+No stable ISO has been built, boot-tested or released. Do not install this development project on a computer containing important data. A release requires a reproducible build, verified installer, legacy BIOS and installed-system boot tests, package manifest, checksum and documented hardware results.
+
+## Documentation and links
+- [User manual index](docs/user-guide.md)
+- [Website](https://idealnoerazvitie-star.github.io/OS-anything/)
+- [Documentation portal](website/docs.html)
+- [Architecture](docs/architecture.md)
+- [Development roadmap](docs/roadmap.md)
+- [Performance policy](docs/performance.md)
+- [Hardware compatibility](docs/hardware-compatibility.md)
+- [Release checklist](docs/release-checklist.md)
+
+Project-created code and documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licences.
