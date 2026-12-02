@@ -15,6 +15,14 @@ if [ -z "$destination" ] || [ ! -d "$destination" ] || [ ! -w "$destination" ]; 
     echo "Please enter an existing, writable destination directory (for example, a mounted USB drive)." >&2
     exit 1
 fi
+destination=$(CDPATH= cd -- "$destination" && pwd -P)
+home_dir=$(CDPATH= cd -- "$HOME" && pwd -P)
+case "$destination/" in
+    "$home_dir/"*)
+        echo "Choose a destination outside your home directory (for example, a USB drive)." >&2
+        exit 1
+        ;;
+esac
 archive="$destination/os-anything-home-$(date +%Y%m%d-%H%M%S).tar.gz"
 if [ -e "$archive" ]; then
     echo "The backup file already exists; refusing to overwrite it." >&2
