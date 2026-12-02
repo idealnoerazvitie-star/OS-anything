@@ -35,8 +35,9 @@ This is a plan, not a claim that features already work.
 - [ ] Add compilation and runtime tests.
 
 ## Stage 5 — Applications and OS utilities
-- [ ] Add optional web, office, media and development bundles.
-- [ ] Add safe updater, settings and recovery helpers.
+- [x] Add opt-in web, office, media and development package profiles (package availability still needs i386 build verification).
+- [x] Add a settings centre, home-directory backup helper and read-only recovery diagnostics.
+- [x] Add a helper to enable optional profiles without editing package lists manually.
 - [ ] Verify every package exists for Bookworm i386.
 
 ## Stage 6 — Installer and release
