@@ -14,6 +14,11 @@ if ! command -v awk >/dev/null 2>&1 || ! command -v mktemp >/dev/null 2>&1; then
     echo "awk and mktemp are required." >&2
     exit 1
 fi
+KEYRING=/usr/share/keyrings/debian-archive-keyring.gpg
+if [ ! -r "$KEYRING" ]; then
+    echo "Debian archive keyring is missing. Install debian-archive-keyring first." >&2
+    exit 1
+fi
 
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/os-anything-apt.XXXXXX")
 cleanup() { rm -rf "$tmp"; }
@@ -30,12 +35,15 @@ SOURCES
 APT_OPTS="
 -o Dir::Etc::sourcelist=$tmp/sources.list
 -o Dir::Etc::sourceparts=-
+-o Dir::Etc::trusted=$KEYRING
+-o Dir::Etc::trustedparts=-
 -o Dir::State::lists=$tmp/lists
 -o Dir::State::status=$tmp/status
 -o Dir::Cache=$tmp/cache
 -o Dir::Cache::archives=$tmp/cache/archives
 -o APT::Architecture=i386
 -o APT::Architectures=i386
+-o APT::Architecture-Variants=
 -o Acquire::Languages=none
 -o APT::Get::List-Cleanup=0
 "
