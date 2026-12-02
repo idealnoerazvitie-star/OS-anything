@@ -1,6 +1,4 @@
-# Optional package bundle. Copy this file to config/package-lists/
-# as optional-tools.list.chroot only when you want these larger tools.
+# Optional administration and display tools.
 synaptic
 lxrandr
 smartmontools
-pavucontrol
