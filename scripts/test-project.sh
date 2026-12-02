@@ -53,7 +53,7 @@ else
 fi
 
 if command -v mktemp >/dev/null 2>&1; then
-    profile_test_dir=$(mktemp -d "\${TMPDIR:-/tmp}/os-anything-profile-test.XXXXXX")
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
     mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
     cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
     cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
