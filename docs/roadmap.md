@@ -3,46 +3,45 @@
 This is a plan, not a claim that features already work.
 
 ## Stage 1 — Foundation
-- [x] Define lightweight Debian-based 32-bit x86 target.
-- [x] Record Debian i386 support constraint.
+- [x] Define Debian-based 32-bit x86 target and Debian support constraint.
 - [x] Establish black/white/green visual direction.
-- [ ] Confirm reproducible build environment and add automated checks.
+- [x] Add architecture, website and guide manuscript.
+- [x] Define C/Rust/shell performance policy.
+- [ ] Confirm reproducible build environment.
 
-## Stage 2 — Minimal base
+## Stage 2 — Minimal Debian base
 - [ ] Create Debian 12 Bookworm i386 live-build configuration.
 - [ ] Build minimal image and verify legacy BIOS boot.
-- [ ] Test installation, partitioning, GRUB and recovery.
-- [ ] Publish minimum requirements based on measured results.
+- [ ] Test installer, partitioning, GRUB and recovery.
+- [ ] Measure idle RAM, boot time and disk footprint.
 
-## Stage 3 — Desktop
+## Stage 3 — Performance-first desktop
 - [ ] Add X.Org, Openbox, Tint2, PCManFM and LXTerminal.
-- [ ] Implement classic black/white/green theme.
-- [ ] Add keyboard shortcuts and menu.
-- [ ] Measure idle RAM and boot time on weak hardware.
+- [ ] Keep compositor and animations disabled by default.
+- [ ] Audit startup services and duplicate daemons.
+- [ ] Test on low-RAM physical hardware.
 
-## Stage 4 — Applications
-- [ ] Add editor, archive manager, image viewer and system tools.
-- [ ] Add optional web, office, media, graphics and development bundles.
-- [ ] Verify package availability for Bookworm i386.
-- [ ] Test launch, file associations and removal.
+## Stage 4 — Native utilities
+- [x] Add initial C hardware information utility source.
+- [x] Add Rust architecture/report utility source.
+- [x] Add shell-based read-only performance snapshot.
+- [ ] Cross-build all binaries for supported i386.
+- [ ] Add compilation and runtime tests.
 
-## Stage 5 — OS utilities
-- [ ] Welcome/first-run setup.
-- [ ] Hardware information and compatibility report.
-- [ ] Safe APT update helper.
-- [ ] Settings shortcuts, documentation launcher and recovery tools.
+## Stage 5 — Applications and OS utilities
+- [ ] Add optional web, office, media and development bundles.
+- [ ] Add safe updater, settings and recovery helpers.
+- [ ] Verify every package exists for Bookworm i386.
 
 ## Stage 6 — Installer and release
-- [ ] Accessible installer; test BIOS and supported UEFI.
+- [ ] Accessible installer and supported boot modes.
 - [ ] Checksums, package manifest and release notes.
-- [ ] Reproducibility checks and automated smoke tests.
-- [ ] Test a published matrix of older computers.
+- [ ] Reproducible build and smoke tests.
+- [ ] Publish hardware compatibility results.
 
 ## Stage 7 — Website and manual
-- [x] Initial website.
-- [x] User-guide manuscript.
-- [ ] Expand into a complete 50–60 page manual.
-- [ ] Add screenshots from actual releases.
-- [ ] Publish support and end-of-support policies.
+- [x] Initial website and manual manuscript.
+- [ ] Expand guide into 50–60 pages with real screenshots.
+- [ ] Publish download/support pages after real releases exist.
 
-A feature is complete only when implemented, dependency-declared, tested and documented accurately.
+A feature is complete only when implemented, tested and documented accurately.
