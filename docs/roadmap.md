@@ -43,10 +43,15 @@ This is a plan, not a claim that features already work.
 - [ ] Verify every package exists for Bookworm i386.
 
 ## Stage 6 — Installer and release
-- [ ] Accessible installer and supported boot modes.
-- [ ] Checksums, package manifest and release notes.
-- [ ] Reproducible build and smoke tests.
-- [ ] Publish hardware compatibility results.
+- [x] Document the Debian Installer live integration request and safe installation procedure.
+- [x] Add release prerequisite checks and static project tests.
+- [x] Add checksum, release metadata and package-input manifest generator.
+- [x] Add release notes template and hardware compatibility matrix.
+- [x] Add GitHub Actions static quality workflow.
+- [ ] Build the ISO and verify actual installer presence and operation.
+- [ ] Test legacy BIOS boot, installed-system boot and GRUB on physical hardware.
+- [ ] Complete reproducible build, package resolution and release smoke tests.
+- [ ] Publish verified hardware compatibility results.
 
 ## Stage 7 — Website and manual
 - [x] Initial website and manual manuscript.
