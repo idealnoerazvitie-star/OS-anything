@@ -19,7 +19,7 @@ alsa-utils
 obconf
 lxappearance
 x11-xserver-utils
-adwaita-gtk-theme
+gnome-themes-extra-data
 lxpolkit
 # Desktop integration for safe removable-drive mounting in PCManFM.
 gvfs
