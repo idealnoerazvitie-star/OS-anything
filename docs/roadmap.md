@@ -27,7 +27,7 @@ This is a plan, not a claim that features already work.
 - [x] Add initial C hardware information utility source.
 - [x] Add Rust architecture/report utility source.
 - [x] Add shell-based read-only performance snapshot.
-- [ ] Cross-build all binaries for supported i386.
+- [x] Add read-only system/hardware report and interactive administrator-only update helper.\n- [x] Add desktop launchers for system report and package updates.\n- [ ] Cross-build all binaries for supported i386.
 - [ ] Add compilation and runtime tests.
 
 ## Stage 5 — Applications and OS utilities
