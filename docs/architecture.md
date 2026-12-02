@@ -1,59 +1,42 @@
 # OS-anything Architecture
 
 ## Mission
-A Debian-based desktop distribution for ageing x86 computers. Priorities: reliability, low resource use, simple defaults and free software.
+A Debian-based desktop for ageing x86 computers. Priorities: reliability, low resource use, simple defaults and free software.
 
 ## 32-bit x86 strategy
-The first target is i386 and legacy BIOS. Debian 13 no longer provides an official i386 kernel or installer for 32-bit-only PCs. The initial base must therefore be Debian 12 Bookworm i386. This creates a maintenance responsibility: publish an end-of-support and migration plan before Bookworm support ends. Do not silently switch the 32-bit edition to Debian 13.
+The first target is i386 and legacy BIOS. Debian 13 no longer provides an official i386 kernel or installer for 32-bit-only PCs. The initial base is Debian 12 Bookworm i386. Publish a security-support and migration plan before Bookworm support ends.
 
 ## System layers
-1. GRUB bootloader, initially targeting legacy BIOS.
+1. GRUB bootloader, initially legacy BIOS.
 2. Debian Bookworm i386 kernel and minimal initramfs.
 3. Debian base, APT, systemd, udev and standard utilities.
 4. X.Org for older graphics compatibility.
 5. Openbox, Tint2, PCManFM and small configuration tools.
 6. Small default application set; heavier apps optional.
-7. OS-anything welcome, hardware-report, update and documentation tools.
+7. OS-anything tools: C hardware report, Rust compatibility checker and safe shell helpers.
 
-## Low-resource rules
-- No compositor, animations, blur or transparency by default.
-- No telemetry or background indexing by default.
-- Simple wallpaper and small icon set.
-- Enable services only when needed.
-- Provide text-mode recovery.
-- Explain that swap is slower than RAM and cannot replace it.
-- Keep default image small; make application bundles optional.
+## Performance-first engineering
+- C for small low-level utilities; Rust for safe standalone tools; shell for orchestration.
+- Reuse the Debian kernel and drivers; do not rewrite them without a measurable reason.
+- No compositor, animations, blur, telemetry or background indexing by default.
+- Enable only necessary services and avoid duplicate daemons.
+- Keep optional applications out of the minimal base.
+- Never trade security updates or memory protections for marginal speed.
+- Avoid -march=native so binaries run on older supported CPUs.
+
+See [performance policy](performance.md).
 
 ## Planned desktop
-| Role | Component |
-|---|---|
-| Window manager | Openbox |
-| Panel | Tint2 |
-| File manager | PCManFM |
-| Terminal | LXTerminal |
-| Text editor | Mousepad |
-| Display server | X.Org |
-| Audio | ALSA; add services only when required |
-| Display manager | LightDM, optional |
+Openbox, Tint2, PCManFM, LXTerminal and Mousepad, with X.Org. Audio services and display manager remain optional where practical. Verify package availability against Bookworm i386.
 
-Package availability must be verified against Bookworm i386 before inclusion.
+## Optional applications
+Web, office, media, graphics and development tools are optional groups. Do not advertise apps as included until packaged and tested.
 
-## Optional application groups
-Web: Firefox ESR where supported, Links2. Office: AbiWord, Gnumeric. Media: mpv, Audacious. Graphics: mtPaint and a small image viewer. Development: Geany, GCC, make, Git, Python 3. Accessibility: high-contrast themes, keyboard navigation and compatible assistive tools. Nothing is advertised as included until it is in the package manifest and tested.
+## Free software
+The default edition uses Debian main and project-created free software. Non-free firmware and proprietary drivers are not silently included.
 
-## Free software policy
-Default edition uses Debian main and project-created free software. Non-free firmware, codecs and proprietary drivers are not silently included. Any optional firmware image must be clearly labeled and not called fully free.
-
-## Security
-Use Debian security repositories while supported. Keep APT sources explicit. Do not disable security updates to save resources. Avoid unnecessary root privileges. Validate downloads with checksums.
-
-## Compatibility tiers
-A: boot, install, graphics, keyboard, storage and networking tested.
-B: boots and provides desktop, with some optional devices unsupported.
-C: text-mode or recovery-only.
-Untested: no compatibility claim.
-
-Record CPU, RAM, graphics, storage controller, firmware mode and network adapter for every test machine.
+## Compatibility
+Publish tested hardware with CPU, RAM, graphics, storage, firmware mode and network adapter. Never promise universal compatibility.
 
 ## Release gate
-Test live session, installer, installed system, package manager, network, audio, shutdown/reboot, upgrades and recovery. Publish checksums, package manifest, known issues and license notices.
+Test live session, installer, installed system, package manager, networking, audio, shutdown/reboot, upgrades and recovery. Publish checksums, package manifest, known issues and license notices.
