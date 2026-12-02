@@ -8,24 +8,24 @@ A lightweight, free and open-source Debian-based Linux distribution for older co
 - Target legacy 32-bit x86 (i386) computers first.
 - Use Debian packages and tools.
 - Keep the base small; make heavier applications optional.
-- Classic black, white and green design. No AI-style visuals, gradients or unnecessary animation.
-- Publish source code, website and a comprehensive user guide.
-- Test compatibility and document limitations honestly.
+- Classic black, white and green design.
+- Performance-first: minimal services, low idle memory and responsive applications.
+- C for small low-level utilities, Rust for safe standalone tools, shell for orchestration.
+- Publish source, website and a comprehensive manual.
 
-## Important Debian/i386 note
-Debian 13 no longer provides an official kernel or installer for 32-bit-only i386 computers. The initial legacy edition therefore needs a Debian 12 (Bookworm) i386 base and a clear security-maintenance/end-of-support plan. See https://www.debian.org/ports/i386/ and https://www.debian.org/releases/trixie/release-notes/.
+## Debian/i386 constraint
+Debian 13 no longer provides an official kernel or installer for 32-bit-only i386 computers. The initial legacy edition plans to use Debian 12 Bookworm i386 and needs a security-maintenance plan. See https://www.debian.org/ports/i386/.
 
-No OS can guarantee perfect operation on every computer. CPU features, RAM, graphics, storage, firmware and network adapters affect compatibility.
+No OS can guarantee perfect operation on every computer. Hardware and workload matter.
 
-## Planned desktop
-Openbox, Tint2, PCManFM, LXTerminal, Mousepad and optional web, office, media, graphics and development applications.
-
-## Repository map
-- docs/architecture.md — technical design
+## Code
+- src/ — C utilities
+- rust/ — Rust tools
+- scripts/ — POSIX shell helpers
+- docs/performance.md — performance engineering policy
+- docs/architecture.md — system architecture
 - docs/roadmap.md — development stages
 - docs/user-guide.md — user manual manuscript
 - website/ — project website
-- build/ — Debian build configuration and package lists
-- scripts/ — development helpers
 
-The installer, bootable ISO, compatibility matrix and automated test suite are not complete. Project-created code/documentation are intended for GPL-3.0-or-later unless a file states otherwise. Third-party packages retain their own licenses.
+The installer, bootable ISO, hardware compatibility matrix and automated test suite are not complete. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
