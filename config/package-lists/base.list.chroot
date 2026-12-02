@@ -11,6 +11,13 @@ locales
 network-manager
 pciutils
 sudo
+systemd-sysv
+iproute2
+iputils-ping
+procps
+kmod
+udev
+e2fsprogs
 usbutils
 wget
 firmware-linux-free
