@@ -15,6 +15,7 @@ This is the expanded beginner's manual for the OS-anything project. It is design
 
 ## Companion documentation
 
+- [Build environment and package validation](build-environment.md)
 - [Release checklist](release-checklist.md)
 - [Hardware compatibility matrix](hardware-compatibility.md)
 - [Architecture](architecture.md)
