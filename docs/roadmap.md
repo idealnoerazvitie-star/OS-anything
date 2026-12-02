@@ -38,6 +38,8 @@ This is a plan, not a claim that features already work.
 - [x] Add opt-in web, office, media and development package profiles (package availability still needs i386 build verification).
 - [x] Add a settings centre, home-directory backup helper and read-only recovery diagnostics.
 - [x] Add a helper to enable optional profiles without editing package lists manually.
+- [x] Check selected application package entries against Debian Bookworm i386 package listings.
+- [ ] Resolve all complete profiles in live-build and test the installed applications.
 - [ ] Verify every package exists for Bookworm i386.
 
 ## Stage 6 — Installer and release
