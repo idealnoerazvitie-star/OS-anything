@@ -1,0 +1,3 @@
+# Optional web browser profile for the Bookworm i386 build.
+# Browser memory use depends on the websites and number of tabs.
+firefox-esr
