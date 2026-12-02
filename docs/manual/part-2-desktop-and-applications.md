@@ -78,7 +78,7 @@ Check whether the wireless adapter appears in hardware reports. Record the chips
 
 ## 10. Sound devices and volume
 
-Sound can involve several layers: the hardware codec, kernel driver, ALSA device, audio server and desktop volume controls. A muted output or wrong selected device can look like a driver failure. Older machines may have multiple audio outputs or unusual analogue jacks. The optional Pavucontrol package provides a graphical mixer when installed, but it is not part of the minimal profile by default.
+Sound can involve several layers: the hardware codec, kernel driver, ALSA device, audio server and desktop volume controls. A muted output or wrong selected device can look like a driver failure. Older machines may have multiple audio outputs or unusual analogue jacks. The default desktop includes basic ALSA command-line utilities. A separate optional audio profile adds PipeWire, its PulseAudio compatibility service, WirePlumber and Pavucontrol. Enable it in the source checkout with `sh scripts/enable-profile.sh audio` before building; this does not install audio packages into a running system.
 
 **Practical checks**
 
