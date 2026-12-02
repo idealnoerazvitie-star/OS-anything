@@ -34,7 +34,7 @@ The initial target is 32-bit x86, commonly called i386 in Debian package archite
 
 **Practical checks**
 
-Record the exact CPU model and check PAE capability. Compare the machine with the project's tested hardware matrix. Test the live environment before installation and do not infer compatibility from a similar model number.
+Record the exact CPU model and check PAE capability. The Hardware Compatibility Check utility displays the detected architecture, PAE flag, memory and root-filesystem space. It is informational, not a full compatibility test or benchmark. Compare the machine with the project's tested hardware matrix. Test the live environment before installation and do not infer compatibility from a similar model number.
 
 ## 5. Understanding 32-bit x86
 
