@@ -3,13 +3,13 @@
 set -eu
 usage() {
     echo "Usage: sh scripts/enable-profile.sh PROFILE [--force]"
-    echo "Profiles: optional-tools, web, office, media, development"
+    echo "Profiles: optional-tools, web, office, media, development, audio"
 }
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then usage >&2; exit 2; fi
 profile=$1
 force=${2:-}
 case "$profile" in
-    optional-tools|web|office|media|development) ;;
+    optional-tools|web|office|media|development|audio) ;;
     *) echo "Unknown profile: $profile" >&2; usage >&2; exit 2 ;;
 esac
 if [ "$force" != "" ] && [ "$force" != "--force" ]; then usage >&2; exit 2; fi
