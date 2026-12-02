@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Recovery Diagnostics
+Comment=Inspect disk space, devices, failed services and system warnings
+Exec=lxterminal -e sh /usr/local/bin/os-anything-recovery
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Utility;
