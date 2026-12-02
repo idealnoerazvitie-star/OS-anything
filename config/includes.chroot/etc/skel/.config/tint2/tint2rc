@@ -1,5 +1,5 @@
 # OS-anything compact panel
-panel_items = PTS
+panel_items = PTSC
 panel_monitor = all
 panel_position = bottom center horizontal
 panel_size = 100% 32
@@ -10,8 +10,6 @@ wm_menu = 1
 panel_dock = 0
 panel_layer = top
 panel_shrink = 0
-panel_fist = 0
-panel_transparency = 0
 taskbar_mode = single_desktop
 taskbar_padding = 4 2 4
 taskbar_background_id = 0
@@ -33,10 +31,15 @@ mouse_middle = close
 mouse_right = toggle
 mouse_scroll_up = toggle
 mouse_scroll_down = iconify
-# Backgrounds
+
+# Background 1: panel; background 2: active task
 rounded = 0
 border_width = 1
 background_color = #111611 100
 border_color = #2a3528 100
+background_id = 1
+rounded = 0
+border_width = 1
 background_color = #79b64a 100
 border_color = #79b64a 100
+background_id = 2
