@@ -1,7 +1,7 @@
 #!/bin/sh
 # OS-anything lightweight desktop session.
 # Start only the panel and desktop manager; no compositor or animations.
-xsetroot -solid '#090b09' 2>/dev/null || true
+xsetroot -solid '#080808' 2>/dev/null || true
 lxpolkit &
 nm-applet &
 tint2 &
