@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Software Manager
+Comment=Install and remove Debian packages (optional Synaptic)
+Exec=lxterminal -e sh -c 'os-anything-software; echo; echo Press Enter to close; read answer'
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;
