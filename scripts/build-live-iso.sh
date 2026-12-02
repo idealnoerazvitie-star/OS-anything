@@ -9,6 +9,8 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+sh scripts/check-release-prerequisites.sh
+sh scripts/test-project.sh
 sh scripts/configure-live-build.sh
 lb build
 
