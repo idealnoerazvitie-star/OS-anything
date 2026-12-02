@@ -82,4 +82,14 @@ This is a plan, not a claim that features already work.
 - [ ] Build the first ISO and test BIOS boot, live desktop and installer.
 - [ ] Record tested RAM requirements and physical hardware results.
 
+## Stage 10 — First complete OS integration
+- [x] Add the Debian Installer desktop launcher package alongside the existing live-installer configuration.
+- [x] Add an isolated APT resolver for the default package set and every optional profile, targeting Bookworm i386.
+- [x] Keep package-resolution checks isolated from the build host's APT sources, package database and installed packages.
+- [x] Run package-resolution validation as part of GitHub Actions and before a local ISO build.
+- [ ] Confirm the isolated resolver succeeds in CI with Debian archive signature verification enabled.
+- [ ] Inspect the generated ISO for live-system and installer components after a real build.
+- [ ] Boot-test live mode and the installer in a BIOS virtual machine.
+- [ ] Test installation to a disposable virtual disk and boot the installed system.
+
 A feature is complete only when implemented, tested and documented accurately.
