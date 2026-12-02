@@ -27,7 +27,8 @@ The desktop configuration is present in the source tree, but the actual desktop 
 ## Included project utilities
 - **System report** — read-only CPU, memory, kernel, uptime and system information.
 - **Hardware check** — reports CPU architecture, PAE capability, memory and filesystem space; it does not change hardware or partitions.
-- **Package resolver** — uses temporary APT state to simulate the default and optional package sets against Debian Bookworm i386 repositories without changing the build host.
+- **Package resolver** — uses temporary APT state to simulate the default and each optional profile against signed Debian Bookworm i386 repositories without changing the build host.
+- **ISO inspector** — checks ISO9660, BIOS boot metadata, live boot files and the installer launcher package inside a built image; it does not replace a VM boot test.
 - **Settings centre** — opens available appearance, window, display, network and audio tools; some tools are optional.
 - **Home backup** — creates and verifies a compressed archive of the user's home directory. It does not encrypt the archive.
 - **Recovery diagnostics** — read-only filesystem, block-device, systemd, journal and network information.
