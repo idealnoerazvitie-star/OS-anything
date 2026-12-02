@@ -29,7 +29,7 @@ This script only builds utilities. It does not create an ISO, add utilities to a
 
 ## Build the live ISO
 
-Use a Debian 12 build host with `live-build` installed. The target is Debian 12 Bookworm i386 with the `686-pae` kernel (PAE-capable CPU required). From the repository root:
+Use a Debian 12 build host with `live-build` installed. The target is Debian 12 Bookworm i386 with the `686-pae` kernel (PAE-capable CPU required). The hybrid ISO uses the boot method selected by live-build; ISO images use Syslinux/ISOLINUX. From the repository root:
 
     sudo sh scripts/configure-live-build.sh
     sudo sh scripts/build-live-iso.sh
