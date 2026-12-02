@@ -36,3 +36,8 @@ Use a Debian 12 build host with `live-build` installed. The target is Debian 12 
 The build script runs the configuration step automatically. To configure without starting the build, run `sudo sh scripts/configure-live-build.sh` separately.
 
 The build script configures the project and runs `lb build`. It may download packages and requires sufficient disk space and a working network connection. The generated ISO has not yet been built or boot-tested by this project. Do not distribute it as a tested release until BIOS boot, live session, networking, installation/recovery and shutdown have been checked.
+
+
+## System report and updates
+
+The desktop menu provides a read-only System Report and an interactive System Update action. The report shows distribution, kernel, CPU, memory, storage, PCI/USB devices and uptime using available standard tools. The updater requires sudo, refreshes package indexes, then presents Debian's normal upgrade confirmation flow. Optional larger utilities are kept outside the default image in `profiles/optional-tools.list.chroot` to preserve the small base.
