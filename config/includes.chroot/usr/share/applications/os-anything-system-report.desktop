@@ -2,7 +2,7 @@
 Type=Application
 Name=System Report
 Comment=View hardware and system information
-Exec=lxterminal -e /usr/local/bin/os-anything-system-report
+Exec=lxterminal -e sh /usr/local/bin/os-anything-system-report
 Icon=computer
 Terminal=false
 Categories=System;Utility;
