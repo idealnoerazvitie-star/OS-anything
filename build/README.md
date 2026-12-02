@@ -50,7 +50,7 @@ Optional profiles are stored in `profiles/` and are not included in the minimal 
     sh scripts/enable-profile.sh web
     sudo sh scripts/build-live-iso.sh
 
-Available profiles: `optional-tools`, `web`, `office`, `media`, `development`. Enable only what you need; the packages increase image size and memory use. To disable a profile, remove its copied file from `config/package-lists/`. Use `--force` with the helper only when you intentionally want to replace an already enabled profile file. Package resolution for the full i386 image still needs a real live-build test.
+Available profiles: `optional-tools`, `web`, `office`, `media`, `development`. Enable only what you need; the packages increase image size and memory use. To disable a profile, remove its copied file from `config/package-lists/`. Use `--force` with the helper only when you intentionally want to replace an already enabled profile file. Individual package entries have been checked against Debian's Bookworm package directory for i386; full dependency resolution for each complete profile still needs a real live-build test.
 
 ## Backup and recovery tools
 
