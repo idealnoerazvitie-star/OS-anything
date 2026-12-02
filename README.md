@@ -14,7 +14,7 @@ A lightweight, free and open-source Debian-based Linux distribution project for 
 - Publish source code, a website, a beginner manual and transparent test results.
 
 ## Desktop and appearance
-The planned desktop uses X.Org, Openbox, Tint2, PCManFM, LXTerminal and Mousepad. The panel uses a near-black background with Debian-red active-window accents. GTK applications use the dark Adwaita theme by default; Openbox and GTK settings can be customized with the included settings tools. GVfs and UDisks are included to support removable-drive access in PCManFM.
+The planned desktop uses X.Org, Openbox, Tint2, PCManFM, LXTerminal and Mousepad. The panel uses a near-black background with Debian-red active-window accents. GTK applications use the dark Adwaita theme by default; Openbox and GTK settings can be customized with the included settings tools. GVfs and UDisks are included to support removable-drive access in PCManFM. WPA supplicant and rfkill are included for Wi-Fi authentication and radio-block diagnostics; some adapters still need non-free firmware, which is not bundled in the default image.
 
 Default keyboard shortcuts:
 - **Super + Enter** — terminal
@@ -56,7 +56,7 @@ The project still needs a security-maintenance and migration plan for its Debian
 - `website/` — project website and documentation portal
 
 ## Testing and release status
-Static checks validate shell syntax, XML, desktop-entry metadata, launcher paths, package-list syntax and required packages, and selected read-only utilities. They cannot prove that package resolution, the installer, GRUB, graphics, networking or a physical computer works.
+Static checks validate shell syntax, XML, desktop-entry metadata, launcher paths, package-list syntax and required packages, and selected read-only utilities. Build preflight also checks the key live-build tools, free disk space and host architecture. They cannot prove that package resolution, the installer, GRUB, graphics, networking or a physical computer works.
 
 No stable ISO has been built, boot-tested or released. Do not install this development project on a computer containing important data. A release requires a reproducible build, verified installer, legacy BIOS and installed-system boot tests, package manifest, checksum and documented hardware results.
 
