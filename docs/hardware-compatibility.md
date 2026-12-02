@@ -6,6 +6,12 @@ No hardware is marked compatible until a test has actually been performed. Add o
 |---|---|---:|---|---|---|---|---|
 | No physical systems tested yet | — | — | — | — | — | — | Not tested |
 
+## Current minimum compatibility gate
+
+The first image targets Debian 12 Bookworm i386 with the Linux `686-pae` kernel flavour. The processor must support PAE. A 32-bit x86 CPU without PAE is not supported by this first configuration. The live environment also needs sufficient memory to unpack and run the desktop; the project has not established a tested minimum RAM figure yet.
+
+The Hardware Compatibility Check utility reports the CPU model when available, kernel architecture, the PAE flag visible in `/proc/cpuinfo`, memory and root filesystem space. It is a quick screening tool only. It does not test graphics acceleration, Wi-Fi firmware, sound, suspend, USB controllers or installer compatibility.
+
 ## Test procedure
 
 1. Record the exact computer model and CPU. Confirm PAE support.
