@@ -23,7 +23,6 @@ lb config \
     --binary-images iso-hybrid \
     --archive-areas main \
     --debian-installer live \
-    --bootloaders grub-pc \
     --linux-flavours 686-pae \
     --apt-recommends false
 
