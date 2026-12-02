@@ -25,3 +25,13 @@ Set CC to the matching cross-compiler when invoking make:
 Verify binary architecture with file and test on the oldest supported CPU. Do not use -march=native.
 
 This script only builds utilities. It does not create an ISO, add utilities to a live image, or prove hardware compatibility.
+
+
+## Build the live ISO
+
+Use a Debian 12 build host with `live-build` installed. The target is Debian 12 Bookworm i386 with the `686-pae` kernel (PAE-capable CPU required). From the repository root:
+
+    sudo sh scripts/configure-live-build.sh
+    sudo sh scripts/build-live-iso.sh
+
+The build script configures the project and runs `lb build`. It may download packages and requires sufficient disk space and a working network connection. The generated ISO has not yet been built or boot-tested by this project. Do not distribute it as a tested release until BIOS boot, live session, networking, installation/recovery and shutdown have been checked.
