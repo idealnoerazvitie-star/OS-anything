@@ -1,5 +1,5 @@
 # OS-anything compact panel
-panel_items = PTSC
+panel_items = TSC
 panel_monitor = all
 panel_position = bottom center horizontal
 panel_size = 100% 32
