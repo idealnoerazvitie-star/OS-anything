@@ -15,3 +15,7 @@ dbus-x11
 fonts-dejavu-core
 network-manager-gnome
 alsa-utils
+obconf
+lxappearance
+x11-xserver-utils
+adwaita-gtk-theme
