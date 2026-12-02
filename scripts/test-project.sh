@@ -52,6 +52,30 @@ else
     echo "[WARN] python3 unavailable; skipping XML and desktop-entry checks."
 fi
 
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "\${TMPDIR:-/tmp}/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
 if [ -f scripts/os-anything-hardware-check.sh ]; then
     hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
     hardware_status=${hardware_status:-0}
