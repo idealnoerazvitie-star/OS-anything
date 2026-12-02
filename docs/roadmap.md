@@ -29,7 +29,8 @@ This is a plan, not a claim that features already work.
 - [x] Add shell-based read-only performance snapshot.
 - [x] Add read-only system/hardware report and interactive administrator-only update helper.
 - [x] Add optional Synaptic software manager launcher and separate optional package profile. 
-- [x] Add desktop launchers for system report and package updates. 
+- [x] Add desktop launchers for software manager, system report and package updates.
+- [x] Start NetworkManager tray and lightweight PolicyKit authentication agent. 
 - [ ] Cross-build all binaries for supported i386.
 - [ ] Add compilation and runtime tests.
 
