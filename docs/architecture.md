@@ -38,7 +38,7 @@ Web (`firefox-esr`), office (`abiword`, `gnumeric`), media (`mpv`, `audacious`),
 The desktop includes a terminal-based Settings centre, a user-home backup utility, read-only Recovery Diagnostics and a read-only Hardware Compatibility Check. The hardware report shows CPU architecture, whether a PAE flag is visible, memory and root-filesystem space. It is a first-pass suitability aid, not a complete driver test or compatibility guarantee. The backup utility archives only the current user's home directory to an existing writable destination and verifies the archive listing; it does not encrypt backups. Recovery Diagnostics only reads system status and does not attempt automatic repairs.
 
 ## Free software
-The default edition uses Debian main and project-created free software. Non-free firmware and proprietary drivers are not silently included.
+The default edition uses Debian main and project-created free software. Non-free firmware and proprietary drivers are not silently included. NetworkManager includes wpa_supplicant for Wi-Fi authentication, but some wireless adapters still need non-free firmware that is not included in the default image.
 
 ## Compatibility
 Publish tested hardware with CPU, RAM, graphics, storage, firmware mode and network adapter. Never promise universal compatibility.
