@@ -1,6 +1,8 @@
 # Lightweight X11 desktop. Keep applications small and optional.
 xserver-xorg-core
-xserver-xorg-video-all
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
 xinit
 openbox
 tint2
