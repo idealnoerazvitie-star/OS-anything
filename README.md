@@ -28,4 +28,4 @@ No OS can guarantee perfect operation on every computer. Hardware and workload m
 - docs/user-guide.md — user manual manuscript
 - website/ — project website
 
-The installer, bootable ISO, hardware compatibility matrix and automated test suite are not complete. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
+A first Debian 12 i386 live-build configuration and package lists are now present. The ISO has not yet been built or boot-tested. The installer, hardware compatibility matrix and automated test suite are not complete. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
