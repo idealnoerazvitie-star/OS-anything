@@ -44,3 +44,8 @@ Publish tested hardware with CPU, RAM, graphics, storage, firmware mode and netw
 
 ## Release gate
 Test live session, installer, installed system, package manager, networking, audio, shutdown/reboot, upgrades and recovery. Publish checksums, package manifest, known issues and license notices.
+
+
+## System utilities
+
+The image includes a read-only system report launcher that reads `/etc/os-release`, `/proc`, `uname`, and available `lsblk`, `lspci`, and `lsusb` tools. It does not change hardware settings. The update helper requires administrator privileges, runs `apt-get update`, then starts the normal interactive `apt-get upgrade`; users must review and confirm package changes themselves. Larger optional tools are listed in `profiles/optional-tools.list.chroot` and are deliberately excluded from the default image. To include them in a custom build, copy that list into `config/package-lists/optional-tools.list.chroot` before building.
