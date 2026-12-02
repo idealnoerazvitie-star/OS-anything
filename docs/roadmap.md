@@ -73,8 +73,10 @@ This is a plan, not a claim that features already work.
 
 ## Stage 9 — Build preparation and compatibility
 - [x] Add removable-drive integration packages for PCManFM.
+- [x] Include WPA supplicant and rfkill for basic Wi-Fi support and radio diagnostics (firmware-dependent).
 - [x] Add an opt-in PipeWire audio profile.
 - [x] Document the Debian 12 build-host and i386 cross-build caveats.
+- [x] Strengthen preflight checks for debootstrap, xorriso, squashfs-tools and i386 host configuration.
 - [x] Add package-list validation and required base/desktop package checks.
 - [ ] Resolve the default image and every optional profile against Bookworm i386 repositories.
 - [ ] Build the first ISO and test BIOS boot, live desktop and installer.
