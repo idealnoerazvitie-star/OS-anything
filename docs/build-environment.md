@@ -43,7 +43,7 @@ Run the safe checks first:
     sh scripts/check-package-lists.sh
     sudo sh scripts/check-release-prerequisites.sh
 
-These checks validate local source syntax, configuration and package-list structure. They do not prove that every package exists in the configured i386 repository, that dependency resolution succeeds, or that the resulting ISO boots.
+These checks validate local source syntax, configuration and package-list structure. Run `sh scripts/check-package-resolution.sh` to refresh isolated Debian Bookworm i386 indexes and simulate installation of the default packages together with all optional profiles. The resolver uses temporary APT state and does not alter the host's APT sources, installed packages or package database. It requires network access. A successful simulation is stronger evidence than syntax checking, but still does not prove that the live-build installer, bootloader or resulting ISO works.
 
 ## First build
 
