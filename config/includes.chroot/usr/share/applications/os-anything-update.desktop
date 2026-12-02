@@ -2,7 +2,7 @@
 Type=Application
 Name=System Update
 Comment=Refresh package indexes and install available Debian updates
-Exec=lxterminal -e sudo /usr/local/bin/os-anything-update
+Exec=lxterminal -e sudo sh /usr/local/bin/os-anything-update
 Icon=system-software-update
 Terminal=false
 Categories=System;
