@@ -29,7 +29,7 @@ jobs:
             live-build debootstrap xorriso squashfs-tools xz-utils \
             debian-archive-keyring dosfstools mtools syslinux-common \
             syslinux-utils isolinux ca-certificates gnupg2 file rsync \
-            python3
+            python3 procps
       - name: Record build environment
         run: |
           cat /etc/os-release
