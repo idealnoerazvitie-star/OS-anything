@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/share/os-anything/scripts/os-anything-system-report.sh "$@"
