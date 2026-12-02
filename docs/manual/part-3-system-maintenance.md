@@ -38,11 +38,11 @@ Read the complete removal list. Cancel if core desktop, network or boot packages
 
 ## 5. Optional application profiles
 
-OS-anything keeps larger applications out of the default image. Separate profiles group web, office, media, development and optional administration tools. The enable-profile helper copies one profile into the live-build package-list directory. That affects a future image build; it does not install packages into the running computer. Enabling multiple profiles increases ISO size, disk use and memory pressure when applications run.
+OS-anything keeps larger applications out of the default image. Separate profiles group web, office, media, development, audio and optional administration tools. The enable-profile helper copies one profile into the live-build package-list directory. That affects a future image build; it does not install packages into the running computer. Enabling multiple profiles increases ISO size, disk use and memory pressure when applications run.
 
 **Practical checks**
 
-From the repository root, run the helper with a documented profile name. Review the copied package list before building. Remove the copied list to disable a profile. Run live-build and verify package resolution before advertising the result.
+From the repository root, run the helper with a documented profile name, for example `sh scripts/enable-profile.sh audio`. Review the copied package list before building. Remove the copied list to disable a profile. Run live-build and verify package resolution before advertising the result.
 
 ## 6. Web browsing on older computers
 
