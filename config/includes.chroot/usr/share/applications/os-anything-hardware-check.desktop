@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hardware Compatibility Check
+Comment=Check processor architecture, PAE capability, memory and storage
+Exec=lxterminal -e sh /usr/local/bin/os-anything-hardware-check
+Icon=computer
+Terminal=false
+Categories=System;Utility;
