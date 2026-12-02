@@ -67,7 +67,7 @@ This is a plan, not a claim that features already work.
 - [x] Synchronize the main and mirrored desktop package lists.
 - [x] Add a hardware suitability report that clearly identifies the PAE requirement.
 - [x] Align website, documentation and desktop accent colours with the black/white/Debian-red identity.
-- [ ] Expand automated integration tests and run them in CI.
+- [x] Expand automated integration tests and run them successfully in CI.
 - [ ] Build and boot-test the first complete ISO.
 
 A feature is complete only when implemented, tested and documented accurately.
