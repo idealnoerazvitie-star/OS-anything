@@ -1,0 +1,6 @@
+# Optional development tools profile.
+geany
+git
+python3
+make
+gcc
