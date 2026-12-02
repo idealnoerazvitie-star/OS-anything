@@ -78,7 +78,7 @@ This is a plan, not a claim that features already work.
 - [x] Document the Debian 12 build-host and i386 cross-build caveats.
 - [x] Strengthen preflight checks for debootstrap, xorriso, squashfs-tools and i386 host configuration.
 - [x] Add package-list validation and required base/desktop package checks.
-- [ ] Resolve the default image and every optional profile against Bookworm i386 repositories.
+- [x] Resolve the default image and every optional profile against signed Bookworm i386 repositories in CI.
 - [ ] Build the first ISO and test BIOS boot, live desktop and installer.
 - [ ] Record tested RAM requirements and physical hardware results.
 
@@ -87,7 +87,8 @@ This is a plan, not a claim that features already work.
 - [x] Add an isolated APT resolver for the default package set and every optional profile, targeting Bookworm i386.
 - [x] Keep package-resolution checks isolated from the build host's APT sources, package database and installed packages.
 - [x] Run package-resolution validation as part of GitHub Actions and before a local ISO build.
-- [ ] Confirm the isolated resolver succeeds in CI with Debian archive signature verification enabled.
+- [x] Add a dedicated ISO inspection script and a one-time Debian 12 build workflow.
+- [x] Confirm the isolated resolver succeeds in CI with Debian archive signature verification enabled.
 - [ ] Inspect the generated ISO for live-system and installer components after a real build.
 - [ ] Boot-test live mode and the installer in a BIOS virtual machine.
 - [ ] Test installation to a disposable virtual disk and boot the installed system.
