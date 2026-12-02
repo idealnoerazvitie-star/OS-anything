@@ -1,0 +1,15 @@
+# Lightweight X11 desktop. Keep applications small and optional.
+xserver-xorg-core
+xserver-xorg-video-all
+xinit
+openbox
+tint2
+pcmanfm
+lxterminal
+mousepad
+lightdm
+lightdm-gtk-greeter
+dbus-x11
+fonts-dejavu-core
+network-manager-gnome
+alsa-utils
