@@ -28,7 +28,7 @@ See [performance policy](performance.md).
 
 ## Live image configuration
 
-The repository now contains `config/package-lists/base.list.chroot` and `config/package-lists/desktop.list.chroot`, plus `scripts/configure-live-build.sh` and `scripts/build-live-iso.sh`. The initial image targets Debian 12 Bookworm i386, a hybrid ISO and legacy BIOS GRUB. It uses the `686-pae` kernel flavour, so CPUs without PAE are outside this first build target. Build on a Debian 12 host with `live-build`; run the scripts as root. The configuration is a starting point and still requires a real ISO build, boot test and package-resolution review.
+The repository now contains `config/package-lists/base.list.chroot` and `config/package-lists/desktop.list.chroot`, plus `scripts/configure-live-build.sh` and `scripts/build-live-iso.sh`. The initial image targets Debian 12 Bookworm i386, a BIOS-compatible hybrid ISO using the bootloader selected by live-build (Syslinux/ISOLINUX for ISO images). The installed-system bootloader still needs end-to-end testing. It uses the `686-pae` kernel flavour, so CPUs without PAE are outside this first build target. Build on a Debian 12 host with `live-build`; run the scripts as root. The configuration is a starting point and still requires a real ISO build, boot test and package-resolution review.
 
 ## Planned desktop
 Openbox, Tint2, PCManFM, LXTerminal and Mousepad, with X.Org. Audio services and display manager remain optional where practical. Verify package availability against Bookworm i386.
