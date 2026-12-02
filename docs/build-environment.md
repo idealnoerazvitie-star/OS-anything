@@ -9,7 +9,7 @@ Install the build tools on the Debian 12 host:
     sudo apt update
     sudo apt install live-build debootstrap xorriso squashfs-tools xz-utils       dosfstools mtools syslinux-common syslinux-utils isolinux       ca-certificates gnupg2 file rsync
 
-The exact host dependencies may vary with the live-build version. The project preflight checks for the core commands but does not install packages or modify APT sources.
+The exact host dependencies may vary with the live-build version. The default base explicitly includes `wpasupplicant` for Wi-Fi authentication and `rfkill` for checking radio blocks. Some wireless chipsets still require non-free firmware, which is intentionally not bundled in the default free-software image. The project preflight checks for the core commands but does not install packages or modify APT sources.
 
 ## Architecture
 
