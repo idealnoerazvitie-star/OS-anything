@@ -22,10 +22,11 @@ No OS can guarantee perfect operation on every computer. Hardware and workload m
 - src/ — C utilities
 - rust/ — Rust tools
 - scripts/ — POSIX shell helpers
+- profiles/ — opt-in package bundles
 - docs/performance.md — performance engineering policy
 - docs/architecture.md — system architecture
 - docs/roadmap.md — development stages
 - docs/user-guide.md — user manual manuscript
 - website/ — project website
 
-A first Debian 12 i386 live-build configuration and package lists are now present. The ISO has not yet been built or boot-tested. The installer, hardware compatibility matrix and automated test suite are not complete. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
+The desktop includes read-only system reporting and an interactive administrator-only APT update helper. Synaptic and other larger management tools are available as an opt-in package profile. A first Debian 12 i386 live-build configuration and package lists are now present. The ISO has not yet been built or boot-tested. The installer, hardware compatibility matrix and automated test suite are not complete. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
