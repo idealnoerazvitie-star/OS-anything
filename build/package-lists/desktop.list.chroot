@@ -11,6 +11,7 @@ lxterminal
 mousepad
 lightdm
 lightdm-gtk-greeter
+debian-installer-launcher
 dbus-x11
 fonts-dejavu-core
 network-manager-gnome
