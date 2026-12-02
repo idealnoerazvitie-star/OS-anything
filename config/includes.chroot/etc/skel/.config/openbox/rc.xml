@@ -8,7 +8,7 @@
     <keepBorder>yes</keepBorder>
     <animateIconify>no</animateIconify>
   </theme>
-  <desktops><number>2</number><first שמ>1</first></desktops>
+  <desktops><number>2</number></desktops>
   <keyboard>
     <keybind key="W-Return"><action name="Execute"><command>lxterminal</command></action></keybind>
     <keybind key="W-e"><action name="Execute"><command>pcmanfm</command></action></keybind>
