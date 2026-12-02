@@ -10,8 +10,8 @@ This is a plan, not a claim that features already work.
 - [ ] Confirm reproducible build environment.
 
 ## Stage 2 — Minimal Debian base
-- [ ] Create Debian 12 Bookworm i386 live-build configuration.
-- [ ] Build minimal image and verify legacy BIOS boot.
+- [x] Add Debian 12 Bookworm i386 live-build configuration and package lists.
+- [ ] Build minimal image and verify legacy BIOS boot (not yet run).
 - [ ] Test installer, partitioning, GRUB and recovery.
 - [ ] Measure idle RAM, boot time and disk footprint.
 
