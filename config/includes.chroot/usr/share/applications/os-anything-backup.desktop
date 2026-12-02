@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Home Backup
+Comment=Create and verify a backup archive of your home directory
+Exec=lxterminal -e sh /usr/local/bin/os-anything-backup
+Icon=drive-harddisk
+Terminal=false
+Categories=System;Utility;
