@@ -4,6 +4,8 @@
     <item label="Terminal"><action name="Execute"><command>lxterminal</command></action></item>
     <item label="File Manager"><action name="Execute"><command>pcmanfm</command></action></item>
     <item label="Text Editor"><action name="Execute"><command>mousepad</command></action></item>
+    <item label="System Report"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-system-report</command></action></item>
+    <item label="System Update"><action name="Execute"><command>lxterminal -e sudo sh /usr/local/bin/os-anything-update</command></action></item>
     <separator/>
     <item label="Appearance"><action name="Execute"><command>lxappearance</command></action></item>
     <item label="Window Settings"><action name="Execute"><command>obconf</command></action></item>
