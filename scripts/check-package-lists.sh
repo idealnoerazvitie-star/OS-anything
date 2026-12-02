@@ -18,7 +18,7 @@ for list in config/package-lists/*.list.chroot profiles/*.list.chroot build/pack
         [ -z "$duplicates" ] || fail "duplicate package entries in $list: $duplicates"
     fi
 done
-required='live-boot live-config linux-image-686-pae systemd-sysv network-manager'
+required='live-boot live-config linux-image-686-pae systemd-sysv network-manager wpasupplicant'
 for package in $required; do
     if grep -Eq "^[[:space:]]*${package}[[:space:]]*(#.*)?$" config/package-lists/base.list.chroot; then
         pass "required base package: $package"
