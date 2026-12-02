@@ -17,7 +17,7 @@ This is a plan, not a claim that features already work.
 
 ## Stage 3 — Performance-first desktop
 - [x] Define the lightweight X.Org/Openbox/Tint2/PCManFM/LXTerminal package list (image not yet built).
-- [ ] Keep compositor and animations disabled by default.
+- [x] Configure no compositor, disable GTK animations, and set lightweight desktop autostart defaults.
 - [ ] Audit startup services and duplicate daemons.
 - [ ] Test on low-RAM physical hardware.
 
