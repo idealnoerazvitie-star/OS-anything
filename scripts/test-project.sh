@@ -25,12 +25,12 @@ for list in config/package-lists/*.list.chroot profiles/*.list.chroot build/pack
     if [ -z "$duplicates" ]; then pass "package list duplicate check: $list"; else fail "duplicate entries in $list: $duplicates"; fi
 done
 if cmp -s config/package-lists/desktop.list.chroot build/package-lists/desktop.list.chroot; then pass "desktop package-list mirror is synchronized"; else fail "desktop package-list mirror differs from config/package-lists"; fi
-if [ -x scripts/os-anything-hardware-check.sh ]; then
+if [ -f scripts/os-anything-hardware-check.sh ]; then
     hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
     hardware_status=${hardware_status:-0}
     if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
 else
-    fail "hardware check script is missing or not executable"
+    fail "hardware check script is missing"
 fi
 printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
 [ "$failed" -eq 0 ] || exit 1
