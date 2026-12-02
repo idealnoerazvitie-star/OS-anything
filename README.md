@@ -27,6 +27,9 @@ No OS can guarantee perfect operation on every computer. Hardware and workload m
 - docs/architecture.md — system architecture
 - docs/roadmap.md — development stages
 - docs/user-guide.md — user manual manuscript
+- docs/release-checklist.md — safe installation and release testing
+- docs/hardware-compatibility.md — tested hardware matrix
+- docs/releases/0.1.0-template.md — release notes template
 - website/ — project website
 
-The desktop includes a NetworkManager tray applet, read-only system reporting, an interactive administrator-only APT update helper, a small settings centre, home-directory backup and read-only recovery diagnostics. Optional web, office, media, development and management tools are separated into package profiles under `profiles/`. Synaptic and other larger management tools are available as an opt-in package profile. A first Debian 12 i386 live-build configuration and package lists are now present. The ISO has not yet been built or boot-tested. The installer, hardware compatibility matrix and automated test suite are not complete. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
+The desktop includes a NetworkManager tray applet, read-only system reporting, an interactive administrator-only APT update helper, a small settings centre, home-directory backup and read-only recovery diagnostics. Optional web, office, media, development and management tools are separated into package profiles under `profiles/`. Synaptic and other larger management tools are available as an opt-in package profile. A first Debian 12 i386 live-build configuration and package lists are now present. The ISO has not yet been built or boot-tested. Stage 6 adds preflight checks, static tests, release checksum generation and documentation; it does not establish that the installer or GRUB works. GitHub Actions runs static checks on pushes and pull requests. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
