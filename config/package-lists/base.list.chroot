@@ -9,6 +9,8 @@ live-boot
 live-config
 locales
 network-manager
+wpasupplicant
+rfkill
 pciutils
 sudo
 systemd-sysv
