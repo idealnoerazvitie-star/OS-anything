@@ -1,0 +1,59 @@
+name: Build OS-anything ISO (one-time integration test)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "build/trigger-iso-build"
+
+permissions:
+  contents: read
+
+jobs:
+  build-i386-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
+    timeout-minutes: 90
+    steps:
+      - name: Install Git for checkout
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install Debian live-build dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            live-build debootstrap xorriso squashfs-tools xz-utils \
+            debian-archive-keyring dosfstools mtools syslinux-common \
+            syslinux-utils isolinux ca-certificates gnupg2 file rsync \
+            python3
+      - name: Record build environment
+        run: |
+          cat /etc/os-release
+          dpkg --print-architecture
+          lb --version
+          df -h .
+          free -h
+      - name: Build and inspect i386 ISO
+        shell: bash
+        run: |
+          set -o pipefail
+          sh scripts/build-live-iso.sh 2>&1 | tee build.log
+          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          sh scripts/inspect-live-iso.sh "$ISO"
+          sha256sum "$ISO" | tee iso.sha256
+      - name: Upload ISO and build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: os-anything-i386-iso-build
+          path: |
+            ./*.iso
+            build.log
+            iso.sha256
+          if-no-files-found: warn
+          retention-days: 14
