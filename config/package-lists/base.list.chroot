@@ -1,0 +1,17 @@
+# Minimal Debian 12 Bookworm i386 live system
+apt-utils
+bash-completion
+ca-certificates
+console-setup
+dbus
+less
+live-boot
+live-config
+locales
+network-manager
+pciutils
+sudo
+usbutils
+wget
+firmware-linux-free
+linux-image-686-pae
