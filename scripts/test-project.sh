@@ -7,24 +7,51 @@ failed=0
 checked=0
 fail() { printf '[FAIL] %s\n' "$1"; failed=$((failed + 1)); }
 pass() { printf '[OK] %s\n' "$1"; checked=$((checked + 1)); }
+
 for script in scripts/*.sh config/includes.chroot/usr/share/os-anything/scripts/*.sh; do
     [ -f "$script" ] || continue
     if sh -n "$script"; then pass "shell syntax: $script"; else fail "shell syntax: $script"; fi
 done
+
+if sh scripts/check-package-lists.sh; then pass "package-list validation"; else fail "package-list validation"; fi
+
 if command -v python3 >/dev/null 2>&1; then
     for xml in config/includes.chroot/etc/skel/.config/openbox/rc.xml config/includes.chroot/etc/skel/.config/openbox/menu.xml; do
         [ -f "$xml" ] || continue
         if python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$xml"; then pass "XML syntax: $xml"; else fail "XML syntax: $xml"; fi
     done
+    if python3 - <<'PY'
+import configparser
+from pathlib import Path
+import shlex
+root = Path(".")
+errors = []
+for desktop in sorted(Path("config/includes.chroot/usr/share/applications").glob("*.desktop")):
+    parser = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        parser.read(desktop, encoding="utf-8")
+        entry = parser["Desktop Entry"]
+        for key in ("Type", "Name", "Exec"):
+            if not entry.get(key, "").strip():
+                errors.append(f"{desktop}: missing {key}")
+        argv = shlex.split(entry.get("Exec", ""))
+        for token in argv:
+            if token.startswith("/usr/local/bin/os-anything-"):
+                target = root / "config/includes.chroot" / token.lstrip("/")
+                if not target.is_file():
+                    errors.append(f"{desktop}: missing launcher {token}")
+    except Exception as exc:
+        errors.append(f"{desktop}: {exc}")
+if errors:
+    print("\n".join(errors))
+    raise SystemExit(1)
+print("Desktop entry metadata and launcher paths are valid.")
+PY
+    then pass "desktop entry metadata and launcher paths"; else fail "desktop entry validation"; fi
 else
-    echo "[WARN] python3 unavailable; skipping XML checks."
+    echo "[WARN] python3 unavailable; skipping XML and desktop-entry checks."
 fi
-for list in config/package-lists/*.list.chroot profiles/*.list.chroot build/package-lists/*.list.chroot; do
-    [ -f "$list" ] || continue
-    duplicates=$(awk '!/^[[:space:]]*#/ && NF {print $1}' "$list" | sort | uniq -d)
-    if [ -z "$duplicates" ]; then pass "package list duplicate check: $list"; else fail "duplicate entries in $list: $duplicates"; fi
-done
-if cmp -s config/package-lists/desktop.list.chroot build/package-lists/desktop.list.chroot; then pass "desktop package-list mirror is synchronized"; else fail "desktop package-list mirror differs from config/package-lists"; fi
+
 if [ -f scripts/os-anything-hardware-check.sh ]; then
     hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
     hardware_status=${hardware_status:-0}
@@ -32,6 +59,7 @@ if [ -f scripts/os-anything-hardware-check.sh ]; then
 else
     fail "hardware check script is missing"
 fi
+
 printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
 [ "$failed" -eq 0 ] || exit 1
 echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
