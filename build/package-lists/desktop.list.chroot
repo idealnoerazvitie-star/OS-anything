@@ -1,1 +1,9 @@
-xserver-xorg\nopenbox\ntint2\npcmanfm\nlxterminal\nmousepad\nobconf\nmenu\nfonts-dejavu-core\n
+xserver-xorg
+openbox
+tint2
+pcmanfm
+lxterminal
+mousepad
+obconf
+menu
+fonts-dejavu-core
