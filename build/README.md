@@ -41,3 +41,19 @@ The build script configures the project and runs `lb build`. It may download pac
 ## System report and updates
 
 The desktop menu provides a read-only System Report and an interactive System Update action. The report shows distribution, kernel, CPU, memory, storage, PCI/USB devices and uptime using available standard tools. The updater requires sudo, refreshes package indexes, then presents Debian's normal upgrade confirmation flow. Optional larger utilities are kept outside the default image in `profiles/optional-tools.list.chroot` to preserve the small base.
+
+
+## Optional application profiles
+
+Optional profiles are stored in `profiles/` and are not included in the minimal image by default. From the repository root, enable one before building:
+
+    sh scripts/enable-profile.sh web
+    sudo sh scripts/build-live-iso.sh
+
+Available profiles: `optional-tools`, `web`, `office`, `media`, `development`. Enable only what you need; the packages increase image size and memory use. To disable a profile, remove its copied file from `config/package-lists/`. Use `--force` with the helper only when you intentionally want to replace an already enabled profile file. Package resolution for the full i386 image still needs a real live-build test.
+
+## Backup and recovery tools
+
+Home Backup archives the current user's home directory into an existing writable directory (such as a mounted USB drive), then checks that the archive can be listed. It does not encrypt the archive. Recovery Diagnostics is read-only: it reports filesystem space, block devices, failed systemd units, recent warnings and network addresses. It does not perform repairs or write to disks.
+
+The Settings centre opens existing desktop tools for appearance, Openbox, display, network and optional audio settings. Display and audio tools may be absent unless the optional profile is installed.
