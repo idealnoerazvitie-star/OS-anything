@@ -26,6 +26,10 @@ The first target is i386 and legacy BIOS. Debian 13 no longer provides an offici
 
 See [performance policy](performance.md).
 
+## Live image configuration
+
+The repository now contains `config/package-lists/base.list.chroot` and `config/package-lists/desktop.list.chroot`, plus `scripts/configure-live-build.sh` and `scripts/build-live-iso.sh`. The initial image targets Debian 12 Bookworm i386, a hybrid ISO and legacy BIOS GRUB. It uses the `686-pae` kernel flavour, so CPUs without PAE are outside this first build target. Build on a Debian 12 host with `live-build`; run the scripts as root. The configuration is a starting point and still requires a real ISO build, boot test and package-resolution review.
+
 ## Planned desktop
 Openbox, Tint2, PCManFM, LXTerminal and Mousepad, with X.Org. Audio services and display manager remain optional where practical. Verify package availability against Bookworm i386.
 
