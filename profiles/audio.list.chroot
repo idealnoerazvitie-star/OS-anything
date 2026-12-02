@@ -1,0 +1,5 @@
+# Optional desktop audio stack. Enable with: sh scripts/enable-profile.sh audio
+pipewire-audio
+pipewire-pulse
+wireplumber
+pavucontrol
