@@ -19,8 +19,8 @@ mkdir -p config/package-lists
 lb config \
     --mode debian \
     --distribution bookworm \
-    --architectures i386 \
-    --binary-images iso-hybrid \
+    --architecture i386 \
+    --binary-image iso-hybrid \
     --archive-areas main \
     --debian-installer live \
     --linux-flavours 686-pae \
