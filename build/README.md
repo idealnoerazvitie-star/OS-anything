@@ -33,7 +33,7 @@ Use a Debian 12 build host with `live-build` installed. The target is Debian 12 
 
     sudo sh scripts/build-live-iso.sh
 
-The build script runs the configuration step automatically. To configure without starting the build, run `sudo sh scripts/configure-live-build.sh` separately.
+The build script first runs `scripts/check-release-prerequisites.sh` and `scripts/test-project.sh`, then runs the configuration step automatically. These are host/static checks only and do not validate package resolution or bootability. To configure without starting the build, run `sudo sh scripts/configure-live-build.sh` separately.
 
 The build script configures the project and runs `lb build`. It may download packages and requires sufficient disk space and a working network connection. The generated ISO has not yet been built or boot-tested by this project. Do not distribute it as a tested release until BIOS boot, live session, networking, installation/recovery and shutdown have been checked.
 
@@ -57,3 +57,18 @@ Available profiles: `optional-tools`, `web`, `office`, `media`, `development`. E
 Home Backup archives the current user's home directory into an existing writable directory (such as a mounted USB drive), then checks that the archive can be listed. It does not encrypt the archive. Recovery Diagnostics is read-only: it reports filesystem space, block devices, failed systemd units, recent warnings and network addresses. It does not perform repairs or write to disks.
 
 The Settings centre opens existing desktop tools for appearance, Openbox, display, network and optional audio settings. Display and audio tools may be absent unless the optional profile is installed.
+
+
+## Release preparation
+
+Read [the release checklist](../docs/release-checklist.md) before attempting installation or distribution. Run the static checks with:
+
+    sh scripts/test-project.sh
+
+The ISO build script runs the prerequisite checks and static checks automatically before calling live-build. Once an ISO has actually been built, create release metadata with:
+
+    sh scripts/prepare-release.sh 0.1.0 path/to/generated.iso
+
+The helper checks that the input looks like an ISO 9660 image, copies it into `releases/0.1.0/`, calculates SHA-256 and records enabled package-list inputs. It refuses to overwrite an existing release directory. The package-input list is not an exact inventory of installed package versions. See [the hardware compatibility matrix](../docs/hardware-compatibility.md) and [release notes template](../docs/releases/0.1.0-template.md).
+
+GitHub Actions runs shell syntax, XML parsing and package-list duplicate checks on pushes and pull requests. It does not build an ISO or boot a virtual machine.
