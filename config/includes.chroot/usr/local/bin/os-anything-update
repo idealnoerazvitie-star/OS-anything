@@ -1,2 +1,2 @@
 #!/bin/sh
-exec /usr/share/os-anything/scripts/os-anything-update.sh "$@"
+exec sh /usr/share/os-anything/scripts/os-anything-update.sh "$@"
