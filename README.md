@@ -26,10 +26,16 @@ No OS can guarantee perfect operation on every computer. Hardware and workload m
 - docs/performance.md — performance engineering policy
 - docs/architecture.md — system architecture
 - docs/roadmap.md — development stages
-- docs/user-guide.md — user manual manuscript
+- docs/user-guide.md — expanded 61-chapter manual index
+- docs/manual/ — four manual parts and conceptual diagrams
 - docs/release-checklist.md — safe installation and release testing
 - docs/hardware-compatibility.md — tested hardware matrix
 - docs/releases/0.1.0-template.md — release notes template
-- website/ — project website
+- website/ — project website and documentation portal
 
 The desktop includes a NetworkManager tray applet, read-only system reporting, an interactive administrator-only APT update helper, a small settings centre, home-directory backup and read-only recovery diagnostics. Optional web, office, media, development and management tools are separated into package profiles under `profiles/`. Synaptic and other larger management tools are available as an opt-in package profile. A first Debian 12 i386 live-build configuration and package lists are now present. The ISO has not yet been built or boot-tested. Stage 6 adds preflight checks, static tests, release checksum generation and documentation; it does not establish that the installer or GRUB works. GitHub Actions runs static checks on pushes and pull requests. Project-created code/documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licenses.
+
+
+## User manual and website
+
+The expanded beginner manual contains 61 chapters in four parts. Start at [docs/user-guide.md](docs/user-guide.md), or open the [website documentation portal](website/docs.html). The manual covers safe preparation, the planned desktop, applications, APT, backups, security and recovery. It is a development-edition manual, not evidence that the installer or every described component has passed runtime testing. Genuine screenshots are intentionally deferred until a bootable ISO and desktop have been tested. A print-ready PDF and verified 50–60-page pagination remain outstanding.
