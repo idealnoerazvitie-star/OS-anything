@@ -51,6 +51,6 @@ Only after the preflight checks pass, run:
 
     sudo sh scripts/build-live-iso.sh
 
-Review the full build output. Do not publish an ISO if package resolution fails or if the installer, bootloader or initramfs is missing. Record the exact build host, live-build version, enabled profiles, build log and resulting ISO checksum.
+Review the full build output. The one-time GitHub Actions build workflow also runs `scripts/inspect-live-iso.sh` against the generated image. That inspection checks ISO9660, an El Torito boot record, the live kernel, initramfs, squashfs and the Debian Installer desktop-launcher package in the live filesystem. It is an image-content check, not a boot test. Do not publish an ISO if package resolution fails or if the installer, bootloader or initramfs is missing. Record the exact build host, live-build version, enabled profiles, build log and resulting ISO checksum.
 
 No successful ISO build or boot test is claimed by this document.
