@@ -55,7 +55,11 @@ This is a plan, not a claim that features already work.
 
 ## Stage 7 — Website and manual
 - [x] Initial website and manual manuscript.
-- [ ] Expand guide into 50–60 pages with real screenshots.
-- [ ] Publish download/support pages after real releases exist.
+- [x] Expand the user manual into 61 practical chapters across four parts.
+- [x] Add a dedicated documentation page and companion technical references.
+- [x] Add conceptual system, installation-safety and profile-flow diagrams.
+- [ ] Typeset the manual as a PDF and verify the actual 50–60-page count.
+- [ ] Capture genuine screenshots from a built and tested ISO; do not use mock screenshots.
+- [x] Publish documentation and support links; publish download pages only after a real release exists.
 
 A feature is complete only when implemented, tested and documented accurately.
