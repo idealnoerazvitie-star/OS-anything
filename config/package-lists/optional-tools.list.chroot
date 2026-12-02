@@ -1,0 +1,4 @@
+# Optional system-management tools; install as a separate image profile.
+synaptic
+lxrandr
+smartmontools
