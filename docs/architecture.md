@@ -44,8 +44,11 @@ The default edition uses Debian main and project-created free software. Non-free
 ## Compatibility
 Publish tested hardware with CPU, RAM, graphics, storage, firmware mode and network adapter. Never promise universal compatibility.
 
+## Installer and release engineering
+The live-build configuration requests Debian Installer live integration. This must be confirmed in the built image; configuration alone does not prove the installer launcher is present or functional. See [the installation and release checklist](release-checklist.md). The project includes non-destructive prerequisite checks, static shell/XML/package-list checks, a checksum and release-metadata generator, a release-notes template and a hardware compatibility matrix. The release generator records package-list inputs, not exact installed package versions. No release is considered tested until the live ISO, installer, installed bootloader, hardware and recovery steps have actually been exercised.
+
 ## Release gate
-Test live session, installer, installed system, package manager, networking, audio, shutdown/reboot, upgrades and recovery. Publish checksums, package manifest, known issues and license notices.
+Test live session, installer, installed system, package manager, networking, audio, shutdown/reboot, upgrades and recovery. Publish checksums, an exact installed-package manifest, known issues and license notices. The current helper's package-input list is not a substitute for the exact installed-package manifest.
 
 
 ## System utilities
