@@ -6,6 +6,8 @@ if command -v synaptic >/dev/null 2>&1; then
     exec sudo synaptic "$@"
 fi
 echo "The optional Synaptic software manager is not installed."
-echo "To add it to a custom OS-anything build, copy profiles/optional-tools.list.chroot"
-echo "to config/package-lists/optional-tools.list.chroot before building."
+echo "To include it, copy profiles/optional-tools.list.chroot to"
+echo "config/package-lists/optional-tools.list.chroot before building."
+printf "Press Enter to close this window. "
+IFS= read -r answer || true
 exit 1
