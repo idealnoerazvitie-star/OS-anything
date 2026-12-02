@@ -20,3 +20,7 @@ lxappearance
 x11-xserver-utils
 adwaita-gtk-theme
 lxpolkit
+# Desktop integration for safe removable-drive mounting in PCManFM.
+gvfs
+gvfs-backends
+udisks2
