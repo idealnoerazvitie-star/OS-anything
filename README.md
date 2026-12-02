@@ -14,7 +14,7 @@ A lightweight, free and open-source Debian-based Linux distribution project for 
 - Publish source code, a website, a beginner manual and transparent test results.
 
 ## Desktop and appearance
-The planned desktop uses X.Org, Openbox, Tint2, PCManFM, LXTerminal and Mousepad. The panel uses a near-black background with Debian-red active-window accents. GTK applications use the dark Adwaita theme by default; Openbox and GTK settings can be customized with the included settings tools.
+The planned desktop uses X.Org, Openbox, Tint2, PCManFM, LXTerminal and Mousepad. The panel uses a near-black background with Debian-red active-window accents. GTK applications use the dark Adwaita theme by default; Openbox and GTK settings can be customized with the included settings tools. GVfs and UDisks are included to support removable-drive access in PCManFM.
 
 Default keyboard shortcuts:
 - **Super + Enter** — terminal
@@ -32,7 +32,13 @@ The desktop configuration is present in the source tree, but the actual desktop 
 - **Recovery diagnostics** — read-only filesystem, block-device, systemd, journal and network information.
 - **Update helper** — runs APT metadata refresh and interactive package upgrades with administrator privileges.
 
-Optional profiles under `profiles/` cover web, office, media, development and additional administration tools. They are not installed in the default image unless explicitly enabled.
+Optional profiles under `profiles/` cover web, office, media, development, audio and additional administration tools. The audio profile adds PipeWire, PulseAudio compatibility and Pavucontrol. Profiles are not installed in the default image unless explicitly enabled.
+
+Enable an optional profile before building:
+
+    sh scripts/enable-profile.sh audio
+
+Remove the copied `config/package-lists/audio.list.chroot` file to disable it again. See [the build environment guide](docs/build-environment.md) for the profile list and build preparation.
 
 ## Debian and i386 constraint
 Debian 13 no longer provides the regular kernel and installer path needed for 32-bit-only i386 PCs. The initial legacy edition is configured for Debian 12 Bookworm i386 with the `686-pae` kernel flavour. **A PAE-capable CPU is required.** Some very old 32-bit processors are therefore not supported by this configuration.
@@ -50,12 +56,13 @@ The project still needs a security-maintenance and migration plan for its Debian
 - `website/` — project website and documentation portal
 
 ## Testing and release status
-Static checks can validate shell syntax, XML, package-list synchronization and selected read-only utilities. They cannot prove that package resolution, the installer, GRUB, graphics, networking or a physical computer works.
+Static checks validate shell syntax, XML, desktop-entry metadata, launcher paths, package-list syntax and required packages, and selected read-only utilities. They cannot prove that package resolution, the installer, GRUB, graphics, networking or a physical computer works.
 
 No stable ISO has been built, boot-tested or released. Do not install this development project on a computer containing important data. A release requires a reproducible build, verified installer, legacy BIOS and installed-system boot tests, package manifest, checksum and documented hardware results.
 
 ## Documentation and links
 - [User manual index](docs/user-guide.md)
+- [Build environment and package validation](docs/build-environment.md)
 - [Website](https://idealnoerazvitie-star.github.io/OS-anything/)
 - [Documentation portal](website/docs.html)
 - [Architecture](docs/architecture.md)
