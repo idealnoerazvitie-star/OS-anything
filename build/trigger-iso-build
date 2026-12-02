@@ -1,0 +1,1 @@
+One-time trigger for the Stage 10 Debian Bookworm i386 live ISO build. This file only triggers the workflow; it is not consumed by the image.
