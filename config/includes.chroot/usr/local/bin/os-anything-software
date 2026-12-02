@@ -1,0 +1,11 @@
+#!/bin/sh
+if command -v synaptic-pkexec >/dev/null 2>&1; then
+    exec synaptic-pkexec "$@"
+fi
+if command -v synaptic >/dev/null 2>&1; then
+    exec sudo synaptic "$@"
+fi
+echo "The optional Synaptic software manager is not installed."
+echo "To add it to a custom OS-anything build, copy profiles/optional-tools.list.chroot"
+echo "to config/package-lists/optional-tools.list.chroot before building."
+exit 1
