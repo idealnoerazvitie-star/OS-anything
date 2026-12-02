@@ -19,3 +19,5 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y python3
       - name: Run static project checks
         run: sh scripts/test-project.sh
+      - name: Resolve Debian Bookworm i386 packages in isolated APT state
+        run: sh scripts/check-package-resolution.sh
