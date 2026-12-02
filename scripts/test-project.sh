@@ -1,45 +1,37 @@
 #!/bin/sh
-# Static checks only; this does not build or boot the OS.
+# Static and safe smoke checks; this does not build or boot the OS.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
 failed=0
 checked=0
+fail() { printf '[FAIL] %s\n' "$1"; failed=$((failed + 1)); }
+pass() { printf '[OK] %s\n' "$1"; checked=$((checked + 1)); }
 for script in scripts/*.sh config/includes.chroot/usr/share/os-anything/scripts/*.sh; do
     [ -f "$script" ] || continue
-    checked=$((checked + 1))
-    if sh -n "$script"; then
-        printf '[OK] shell syntax: %s\n' "$script"
-    else
-        printf '[FAIL] shell syntax: %s\n' "$script"
-        failed=$((failed + 1))
-    fi
+    if sh -n "$script"; then pass "shell syntax: $script"; else fail "shell syntax: $script"; fi
 done
 if command -v python3 >/dev/null 2>&1; then
     for xml in config/includes.chroot/etc/skel/.config/openbox/rc.xml config/includes.chroot/etc/skel/.config/openbox/menu.xml; do
         [ -f "$xml" ] || continue
-        checked=$((checked + 1))
-        if python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$xml"; then
-            printf '[OK] XML syntax: %s\n' "$xml"
-        else
-            printf '[FAIL] XML syntax: %s\n' "$xml"
-            failed=$((failed + 1))
-        fi
+        if python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$xml"; then pass "XML syntax: $xml"; else fail "XML syntax: $xml"; fi
     done
 else
     echo "[WARN] python3 unavailable; skipping XML checks."
 fi
 for list in config/package-lists/*.list.chroot profiles/*.list.chroot build/package-lists/*.list.chroot; do
     [ -f "$list" ] || continue
-    checked=$((checked + 1))
     duplicates=$(awk '!/^[[:space:]]*#/ && NF {print $1}' "$list" | sort | uniq -d)
-    if [ -z "$duplicates" ]; then
-        printf '[OK] package list duplicate check: %s\n' "$list"
-    else
-        printf '[FAIL] duplicate entries in %s: %s\n' "$list" "$duplicates"
-        failed=$((failed + 1))
-    fi
+    if [ -z "$duplicates" ]; then pass "package list duplicate check: $list"; else fail "duplicate entries in $list: $duplicates"; fi
 done
-printf '\nStatic checks: %s; failures: %s\n' "$checked" "$failed"
+if cmp -s config/package-lists/desktop.list.chroot build/package-lists/desktop.list.chroot; then pass "desktop package-list mirror is synchronized"; else fail "desktop package-list mirror differs from config/package-lists"; fi
+if [ -x scripts/os-anything-hardware-check.sh ]; then
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    hardware_status=${hardware_status:-0}
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing or not executable"
+fi
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
 [ "$failed" -eq 0 ] || exit 1
-echo "Static checks passed. No ISO build, package installation or boot test was performed."
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
