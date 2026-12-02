@@ -5,6 +5,9 @@
     <item label="File Manager"><action name="Execute"><command>pcmanfm</command></action></item>
     <item label="Text Editor"><action name="Execute"><command>mousepad</command></action></item>
     <item label="Software Manager"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-software</command></action></item>
+    <item label="Settings"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-settings</command></action></item>
+    <item label="Home Backup"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-backup</command></action></item>
+    <item label="Recovery Diagnostics"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-recovery</command></action></item>
     <item label="System Report"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-system-report</command></action></item>
     <item label="System Update"><action name="Execute"><command>lxterminal -e sudo sh /usr/local/bin/os-anything-update</command></action></item>
     <separator/>
