@@ -1,0 +1,56 @@
+# Build environment and package validation
+
+## Recommended build host
+
+Use a disposable or dedicated Debian 12 Bookworm machine or virtual machine. Keep at least 10 GiB of free disk space; more is recommended for package caches and intermediate build data. Do not build as an ordinary desktop user with broad sudo permissions scattered through individual commands: use the documented root invocation for the live-build process.
+
+Install the build tools on the Debian 12 host:
+
+    sudo apt update
+    sudo apt install live-build debootstrap xorriso squashfs-tools xz-utils       dosfstools mtools syslinux-common syslinux-utils isolinux       ca-certificates gnupg2 file rsync
+
+The exact host dependencies may vary with the live-build version. The project preflight checks for the core commands but does not install packages or modify APT sources.
+
+## Architecture
+
+The initial target is Bookworm i386 with the 686-pae kernel flavour. The kernel requires a PAE-capable processor. A 64-bit build host does not make a non-PAE target CPU compatible. Do not add `-march=native` to distributed binaries.
+
+The build configuration requests i386 output. Cross-architecture live-build behavior depends on the host's debootstrap, binfmt and QEMU setup; it has not yet been verified for this project. Prefer a clean Debian 12 build environment whose architecture and foreign-architecture configuration are explicitly recorded. Do not assume that setting `--architecture i386` alone proves a successful cross-build.
+
+## Package profiles
+
+The default image reads package names from `config/package-lists/base.list.chroot` and `config/package-lists/desktop.list.chroot`. Optional package bundles live under `profiles/` and are not included until enabled.
+
+Available profiles:
+- `web` — Firefox ESR.
+- `office` — AbiWord and Gnumeric.
+- `media` — MPV and Audacious.
+- `development` — Geany, Git, Python 3, Make and GCC.
+- `audio` — PipeWire audio, PulseAudio compatibility and Pavucontrol.
+- `optional-tools` — Synaptic, LXRandR and Smartmontools.
+
+Enable a profile for the next build:
+
+    sh scripts/enable-profile.sh audio
+
+The helper copies that profile into `config/package-lists/`. Disable it by removing the corresponding copied file from that directory. Review the copied package list before building.
+
+## Pre-build checks
+
+Run the safe checks first:
+
+    sh scripts/test-project.sh
+    sh scripts/check-package-lists.sh
+    sudo sh scripts/check-release-prerequisites.sh
+
+These checks validate local source syntax, configuration and package-list structure. They do not prove that every package exists in the configured i386 repository, that dependency resolution succeeds, or that the resulting ISO boots.
+
+## First build
+
+Only after the preflight checks pass, run:
+
+    sudo sh scripts/build-live-iso.sh
+
+Review the full build output. Do not publish an ISO if package resolution fails or if the installer, bootloader or initramfs is missing. Record the exact build host, live-build version, enabled profiles, build log and resulting ISO checksum.
+
+No successful ISO build or boot test is claimed by this document.
