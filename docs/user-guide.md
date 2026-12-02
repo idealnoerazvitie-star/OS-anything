@@ -8,7 +8,7 @@ This is the expanded beginner's manual for the OS-anything project. It is design
 
 ## Read the manual
 
-1. [Part I — Getting started and installation preparation](manual/part-1-getting-started.md) — project basics, hardware limits, backups, boot media, firmware and installation safety.
+1. [Part I — Getting started and installation preparation](manual/part-1-getting-started.md) — project basics, hardware limits, backups, boot media, firmware and installation safety, including use of the read-only hardware suitability report.
 2. [Part II — Desktop, settings and applications](manual/part-2-desktop-and-applications.md) — Openbox, Tint2, files, networking, sound, display and peripherals.
 3. [Part III — Packages, maintenance and security](manual/part-3-system-maintenance.md) — APT, optional profiles, applications, terminal, hardware reports, storage and memory.
 4. [Part IV — Security, recovery and reference](manual/part-4-security-recovery-reference.md) — backups, troubleshooting, GRUB, recovery diagnostics, bug reports, licences and release checks.
