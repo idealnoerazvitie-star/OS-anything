@@ -16,7 +16,7 @@ This is a plan, not a claim that features already work.
 - [ ] Measure idle RAM, boot time and disk footprint.
 
 ## Stage 3 — Performance-first desktop
-- [ ] Add X.Org, Openbox, Tint2, PCManFM and LXTerminal.
+- [x] Define the lightweight X.Org/Openbox/Tint2/PCManFM/LXTerminal package list (image not yet built).
 - [ ] Keep compositor and animations disabled by default.
 - [ ] Audit startup services and duplicate daemons.
 - [ ] Test on low-RAM physical hardware.
