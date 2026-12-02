@@ -21,6 +21,7 @@ This is a plan, not a claim that features already work.
 - [x] Add a minimal Openbox autostart, Tint2 panel, desktop menu and LightDM session defaults.
 - [x] Add Obconf and LXAppearance for basic user customization.
 - [x] Apply near-black panel styling with Debian-red active-task accents.
+- [x] Add GVfs and UDisks integration for removable-drive management in the file manager.
 - [ ] Audit startup services and duplicate daemons.
 - [ ] Test on low-RAM physical hardware.
 
@@ -37,7 +38,7 @@ This is a plan, not a claim that features already work.
 - [ ] Add compilation and runtime tests.
 
 ## Stage 5 — Applications and OS utilities
-- [x] Add opt-in web, office, media and development package profiles (package availability still needs i386 build verification).
+- [x] Add opt-in web, office, media, development and audio package profiles (package availability still needs i386 build verification).
 - [x] Add a settings centre, home-directory backup helper and read-only recovery diagnostics.
 - [x] Add a helper to enable optional profiles without editing package lists manually.
 - [ ] Resolve all complete profiles in live-build and test the installed applications.
@@ -69,5 +70,14 @@ This is a plan, not a claim that features already work.
 - [x] Align website, documentation and desktop accent colours with the black/white/Debian-red identity.
 - [x] Expand automated integration tests and run them successfully in CI.
 - [ ] Build and boot-test the first complete ISO.
+
+## Stage 9 — Build preparation and compatibility
+- [x] Add removable-drive integration packages for PCManFM.
+- [x] Add an opt-in PipeWire audio profile.
+- [x] Document the Debian 12 build-host and i386 cross-build caveats.
+- [x] Add package-list validation and required base/desktop package checks.
+- [ ] Resolve the default image and every optional profile against Bookworm i386 repositories.
+- [ ] Build the first ISO and test BIOS boot, live desktop and installer.
+- [ ] Record tested RAM requirements and physical hardware results.
 
 A feature is complete only when implemented, tested and documented accurately.
