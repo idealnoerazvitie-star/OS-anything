@@ -6,7 +6,7 @@ command -v cc >/dev/null 2>&1 || { echo "A C compiler is required (Debian: build
 make clean
 make
 if command -v cargo >/dev/null 2>&1; then
-  if [ -n "\${RUST_TARGET:-}" ]; then
+  if [ -n "${RUST_TARGET:-}" ]; then
     cargo build --manifest-path rust/Cargo.toml --release --target "$RUST_TARGET"
   else
     cargo build --manifest-path rust/Cargo.toml --release
