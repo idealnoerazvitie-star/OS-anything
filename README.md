@@ -2,7 +2,7 @@
 
 A lightweight, free and open-source Debian-based Linux distribution project for older computers.
 
-**Status: early development. No stable installable ISO is available yet.**
+**Status: early development. The first i386 ISO has been built and structurally inspected; live boot and installation remain unverified.**
 
 ## Goals
 - Target legacy 32-bit x86 (i386) computers first, while documenting CPU and hardware limits.
@@ -19,17 +19,21 @@ The planned desktop uses X.Org, Openbox, Tint2, PCManFM, LXTerminal and Mousepad
 Default keyboard shortcuts:
 - **Super + Enter** — terminal
 - **Super + E** — file manager
+- **Super + I** — OS-anything Control Centre
 - **Super + Escape** — Openbox application menu
 - **Alt + F4** — close the focused window
 
 The desktop configuration is present in the source tree, but the actual desktop still needs to be tested from a built ISO.
+
+## OS-anything Control Centre
+The Control Centre is a lightweight terminal-based settings hub. It uses Debian's small dialog menu when available and includes a plain-text fallback. It groups appearance, Openbox, display, keyboard/mouse, desktop wallpaper, Tint2 panel, shortcuts, startup applications, network, audio, system reports, hardware checks, software management, updates, backup and recovery. Optional tools are checked before launch so missing packages produce a clear message rather than a broken menu. See [the Control Centre guide](docs/control-centre.md).
 
 ## Included project utilities
 - **System report** — read-only CPU, memory, kernel, uptime and system information.
 - **Hardware check** — reports CPU architecture, PAE capability, memory and filesystem space; it does not change hardware or partitions.
 - **Package resolver** — uses temporary APT state to simulate the default and each optional profile against signed Debian Bookworm i386 repositories without changing the build host.
 - **ISO inspector** — checks ISO9660, BIOS boot metadata, live boot files and the installer launcher package inside a built image; it does not replace a VM boot test.
-- **Settings centre** — opens available appearance, window, display, network and audio tools; some tools are optional.
+- **Control Centre** — central access to desktop configuration and existing maintenance utilities; optional tools are detected before launch.
 - **Home backup** — creates and verifies a compressed archive of the user's home directory. It does not encrypt the archive.
 - **Recovery diagnostics** — read-only filesystem, block-device, systemd, journal and network information.
 - **Update helper** — runs APT metadata refresh and interactive package upgrades with administrator privileges.
@@ -58,12 +62,15 @@ The project still needs a security-maintenance and migration plan for its Debian
 - `website/` — project website and documentation portal
 
 ## Testing and release status
-Static checks validate shell syntax, XML, desktop-entry metadata, launcher paths, package-list syntax and required packages, and selected read-only utilities. Build preflight also checks the key live-build tools, free disk space and host architecture. They cannot prove that package resolution, the installer, GRUB, graphics, networking or a physical computer works.
+The first Debian Bookworm i386 hybrid ISO was built in GitHub Actions and passed structural inspection: ISO9660, El Torito boot metadata, live kernel, initramfs, squashfs and the Debian Installer launcher package were found. The build artifact and evidence are available from [the build workflow](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47037390243). This does not prove that the ISO boots or that the installer completes.
 
-No stable ISO has been built, boot-tested or released. Do not install this development project on a computer containing important data. A release requires a reproducible build, verified installer, legacy BIOS and installed-system boot tests, package manifest, checksum and documented hardware results.
+Static checks validate shell syntax, XML, desktop-entry metadata, launcher paths, package-list syntax, Control Centre menu entries and selected read-only utilities. Package resolution checks the default image and optional profiles against signed Debian Bookworm i386 repositories. They cannot prove graphics, networking, installer operation or physical hardware compatibility.
+
+Do not install this development image on a computer containing important data. A release requires BIOS and live-session boot tests, installer and installed-system tests, package manifest, checksum and documented hardware results.
 
 ## Documentation and links
 - [User manual index](docs/user-guide.md)
+- [Control Centre guide](docs/control-centre.md)
 - [Build environment and package validation](docs/build-environment.md)
 - [Website](https://idealnoerazvitie-star.github.io/OS-anything/)
 - [Documentation portal](website/docs.html)
