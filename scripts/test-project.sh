@@ -84,6 +84,12 @@ if grep -q 'dpkg-query --admindir=chroot/var/lib/dpkg' .github/workflows/build-i
 else
     fail "ISO workflow is missing the installed package manifest evidence"
 fi
+if grep -q 'docker run --privileged --rm -i' .github/workflows/build-iso.yml &&
+   grep -q "bash -euxo pipefail -s <<'CONTAINER_SCRIPT'" .github/workflows/build-iso.yml; then
+    pass "ISO Docker build keeps stdin open for its quoted build-script heredoc"
+else
+    fail "ISO Docker build heredoc is not connected to container stdin"
+fi
 
 settings_output=$(sh scripts/os-anything-settings.sh --list)
 for option in appearance windows display keyboard desktop panel shortcuts startup network audio report hardware software updates backup recovery exit; do
