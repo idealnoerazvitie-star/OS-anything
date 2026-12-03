@@ -37,7 +37,7 @@ qemu-system-i386 \
     -m 768 \
     -cdrom "$ISO" \
     -boot order=d,menu=on \
-    -display vnc=:99 \
+    -display vnc=127.0.0.1:99 \
     -monitor "unix:$tmp/monitor.sock,server=on,wait=off" \
     -serial none \
     -nic none \
