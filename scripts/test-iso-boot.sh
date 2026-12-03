@@ -57,7 +57,7 @@ elapsed=0
 qemu_status=0
 booted=0
 while [ "$elapsed" -lt 360 ]; do
-    if grep -Eiq 'Started Light Display Manager|Started lightdm\.service|Reached target Graphical Interface' "$tmp/serial.log" 2>/dev/null; then
+    if grep -Eiq 'Started.*lightdm\.service|Started.*Light Display Manager|Reached target.*Graphical Interface' "$tmp/serial.log" 2>/dev/null; then
         booted=1
         break
     fi
