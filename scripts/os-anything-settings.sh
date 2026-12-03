@@ -77,7 +77,7 @@ run_script() {
 choose_fallback() {
     printf '\n%s\n' "$TITLE" >&2
     printf '%s\n' '----------------------------------------' >&2
-    awk -F '|' '{printf "%2d) %s\n", NR, $2}' <<EOF
+    awk -F '|' '{printf "%2d) %s\n", NR, $2}' >&2 <<EOF
 $(show_options)
 EOF
     IFS= read -r answer || exit 0
