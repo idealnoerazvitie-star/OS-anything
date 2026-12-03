@@ -30,7 +30,7 @@ Configuration editors operate on the current user's files under ~/.config. Make 
 - **Recovery diagnostics:** prints read-only filesystem, block-device, systemd, journal and network information. It does not repair disks or change system settings.
 
 ## Installer launcher
-The Openbox application menu also contains **Install OS-anything**. It invokes Debian's `debian-installer-launcher` through `su-to-root` so the installer can request administrator privileges. The Debian package is intended for Debian Live systems. The menu entry and launcher files are included in the image inspection checks, but launching the installer and completing an installation are still unverified. Do not proceed with partitioning unless you have a verified backup and have identified a disposable target disk.
+The Openbox application menu also contains **Install OS-anything**. It invokes Debian's `debian-installer-launcher` through `su-to-root` so the installer can request administrator privileges. The Debian package is intended for Debian Live systems. The ISO inspection checks the launcher files and verifies that the installer initrd exists at the path the live launcher expects. Launching the installer and completing an installation are still unverified. Do not proceed with partitioning unless you have a verified backup and have identified a disposable target disk.
 
 ## Optional components
 LXRandR, LXInput and Synaptic are in the optional administration package profile. Pavucontrol is in the optional audio profile. The Control Centre checks for each command before starting it and displays an explanation if it is missing. The default desktop remains intentionally small.
