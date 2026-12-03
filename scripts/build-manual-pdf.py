@@ -97,9 +97,10 @@ def build(output: Path) -> int:
         Paragraph(
             "<b>Important development notice</b><br/>"
             "This manual describes a work-in-progress operating-system project. "
-            "The first ISO has been built and structurally inspected, but live boot, "
-            "installer operation, physical hardware compatibility and release readiness "
-            "are not yet verified. Do not use a development image to replace an operating "
+            "The first ISO has been built and structurally inspected. Its extracted live "
+            "kernel/initramfs also passed a QEMU TCG boot test to LightDM, but ISO bootloader "
+            "startup, visible desktop rendering, installer operation, physical hardware "
+            "compatibility and release readiness are not yet verified. Do not use a development "
             "system or install it on a disk containing important data.",
             styles["QuoteOS"],
         ),
