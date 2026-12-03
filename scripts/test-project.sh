@@ -67,6 +67,11 @@ if grep -q 'qemu-system-x86' .github/workflows/build-iso.yml && grep -q 'scripts
 else
     fail "ISO build workflow is missing the QEMU boot smoke test"
 fi
+if grep -q 'qemu-boot.log' .github/workflows/build-iso.yml && grep -q 'installed-packages.tsv' .github/workflows/build-iso.yml && grep -q 'dpkg-query --admindir=chroot/var/lib/dpkg' .github/workflows/build-iso.yml; then
+    pass "ISO artifact retains QEMU output and exact installed-package manifest"
+else
+    fail "ISO artifact is missing QEMU output or installed-package manifest"
+fi
 if grep -q 'Reached target.*Graphical Interface' scripts/test-iso-boot.sh && grep -q 'Started.*lightdm' scripts/test-iso-boot.sh; then
     pass "QEMU smoke test checks graphical login startup markers"
 else
