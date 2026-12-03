@@ -2,7 +2,7 @@
 
 **Development edition — 61 chapters across four parts**
 
-This is the expanded beginner's manual for the OS-anything project. It is designed to become the project's 50–60-page user book when formatted for print. Exact pagination depends on page size, font, margins and screenshots; no final page count is claimed until a PDF is typeset and checked.
+This is the expanded beginner's manual for the OS-anything project. It is now exported as a 62-page A4 PDF from the 61 chapter sources. The PDF is generated and page-count checked by GitHub Actions; pagination may change when the source or layout is revised.
 
 > **Important status notice:** OS-anything is still in development. A first Debian 12 Bookworm i386 ISO has been built and structurally inspected, but live boot and installation remain unverified. The initial target is Debian 12 Bookworm i386 with the 686-pae kernel flavour, which requires a PAE-capable processor. The installer, installed-system bootloader, hardware support and all optional application profiles still require real build and hardware testing. Do not install development images on a computer containing data you need.
 
