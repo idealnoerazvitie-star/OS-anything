@@ -1,1 +1,1 @@
-Rebuild after verified QEMU live-kernel boot; retain qemu-boot.log in build evidence.
+Final validation build: exercise the legacy BIOS boot menu, verify live-kernel startup, and archive the exact installed i386 package manifest with checksums.
