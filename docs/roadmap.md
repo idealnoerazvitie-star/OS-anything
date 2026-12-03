@@ -50,7 +50,8 @@ This is a plan, not a claim that features already work.
 - [x] Add checksum, release metadata and package-input manifest generator.
 - [x] Add release notes template and hardware compatibility matrix.
 - [x] Add GitHub Actions static quality workflow.
-- [ ] Build the ISO and verify actual installer presence and operation.
+- [x] Build the ISO and verify the Debian Installer launcher package is present in the live filesystem.
+- [ ] Launch the installer and verify a complete installation to a disposable virtual disk.
 - [ ] Test legacy BIOS boot, installed-system boot and GRUB on physical hardware.
 - [ ] Complete reproducible build, package resolution and release smoke tests.
 - [ ] Publish verified hardware compatibility results.
@@ -79,7 +80,9 @@ This is a plan, not a claim that features already work.
 - [x] Strengthen preflight checks for debootstrap, xorriso, squashfs-tools and i386 host configuration.
 - [x] Add package-list validation and required base/desktop package checks.
 - [x] Resolve the default image and every optional profile against signed Bookworm i386 repositories in CI.
-- [ ] Build the first ISO and test BIOS boot, live desktop and installer.
+- [x] Build the first Debian Bookworm i386 hybrid ISO in GitHub Actions.
+- [x] Structurally inspect ISO9660, El Torito metadata, live kernel/initramfs/squashfs, installer launcher package and Stage 11 Control Centre files.
+- [ ] Boot-test the ISO bootloader, live desktop and installer.
 - [ ] Record tested RAM requirements and physical hardware results.
 
 ## Stage 10 — First complete OS integration
@@ -89,8 +92,8 @@ This is a plan, not a claim that features already work.
 - [x] Run package-resolution validation as part of GitHub Actions and before a local ISO build.
 - [x] Add a dedicated ISO inspection script and a one-time Debian 12 build workflow.
 - [x] Confirm the isolated resolver succeeds in CI with Debian archive signature verification enabled.
-- [ ] Inspect the generated ISO for live-system and installer components after a real build.
-- [ ] Boot-test live mode and the installer in a BIOS virtual machine.
+- [x] Inspect the generated ISO for live-system and installer launcher components after a real build.
+- [ ] Boot-test the ISO bootloader, live mode and installer in a BIOS virtual machine.
 - [ ] Test installation to a disposable virtual disk and boot the installed system.
 
 ## Stage 11 — Control Centre and Settings
@@ -101,6 +104,15 @@ This is a plan, not a claim that features already work.
 - [x] Add a Super+I keyboard shortcut and a named desktop application entry.
 - [x] Document every Control Centre category and its safety boundaries.
 - [x] Add static tests for menu entries, launchers and package-list synchronization.
-- [ ] Test Control Centre interactively in the built i386 live desktop.
+- [x] Verify the Control Centre launcher, script, desktop entry, Openbox menu and Super+I shortcut are included in the built ISO.
+- [ ] Test Control Centre interactively in the booted i386 live desktop.
+
+## Stage 12 — Virtual boot and installer validation
+- [x] Add a QEMU TCG live-kernel/initramfs smoke-test script.
+- [x] Integrate the QEMU test into the ISO build workflow after structural inspection.
+- [ ] Run the QEMU test against the newly built ISO and confirm LightDM starts.
+- [ ] Exercise the actual ISO bootloader and BIOS menu in a VM.
+- [ ] Test the Debian Installer on a disposable virtual disk and boot the installed system.
+- [ ] Capture genuine screenshots and test the graphical Control Centre.
 
 A feature is complete only when implemented, tested and documented accurately.
