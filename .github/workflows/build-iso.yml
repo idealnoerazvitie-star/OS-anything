@@ -26,7 +26,7 @@ jobs:
             debian:bookworm bash -euxo pipefail -c '
               apt-get update
               DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-                live-build debootstrap xorriso squashfs-tools xz-utils \
+                live-build debootstrap xorriso squashfs-tools xz-utils cpio \
                 debian-archive-keyring dosfstools mtools syslinux-common \
                 syslinux-utils isolinux ca-certificates gnupg2 file rsync \
                 python3 procps
