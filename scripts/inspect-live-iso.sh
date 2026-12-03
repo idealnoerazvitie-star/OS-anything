@@ -43,13 +43,34 @@ for required in live/vmlinuz live/initrd.img live/filesystem.squashfs; do
     fi
 done
 
-unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" var/lib/dpkg/status |
-    grep -A 8 '^Package: debian-installer-launcher$' |
-    grep -q '^Status: install ok installed$'
+status_file=$tmp/dpkg-status
+unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" var/lib/dpkg/status > "$status_file"
+for package in debian-installer-launcher dialog; do
+    if ! grep -A 8 "^Package: $package$" "$status_file" | grep -q '^Status: install ok installed$'; then
+        echo "Required package is not installed in the live image: $package" >&2
+        exit 1
+    fi
+done
+
+for required in \
+    usr/local/bin/os-anything-settings \
+    usr/share/os-anything/scripts/os-anything-settings.sh \
+    usr/share/applications/os-anything-settings.desktop \
+    etc/skel/.config/openbox/rc.xml \
+    etc/skel/.config/openbox/menu.xml; do
+    if ! unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" "$required" >/dev/null 2>&1; then
+        echo "Missing Control Centre image file: $required" >&2
+        exit 1
+    fi
+done
+unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" usr/share/os-anything/scripts/os-anything-settings.sh | grep -q 'Control Centre'
+unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/rc.xml | grep -q 'W-i'
+unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/menu.xml | grep -q 'Control Centre'
 
 echo "ISO inspection passed:"
-echo "- ISO9660 filesystem present"
-echo "- El Torito boot record present"
+echo "- ISO9660 filesystem and El Torito boot record present"
 echo "- Live kernel, initramfs and squashfs present"
-echo "- Debian Installer desktop launcher package installed in live filesystem"
+echo "- Debian Installer launcher and dialog packages installed"
+echo "- Control Centre launcher, script, desktop entry and Openbox configuration present"
+echo "- Super+I shortcut and Control Centre menu entry present"
 echo "This inspection does not prove that the ISO boots or that installation completes."
