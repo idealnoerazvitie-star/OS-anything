@@ -1,0 +1,41 @@
+name: Build OS-anything user manual PDF
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/manual/**"
+      - "docs/user-guide.md"
+      - "scripts/build-manual-pdf.py"
+      - ".github/workflows/manual-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-manual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-reportlab poppler-utils
+      - name: Build manual PDF
+        run: |
+          python3 scripts/build-manual-pdf.py dist/OS-anything-User-Manual.pdf
+          pdfinfo dist/OS-anything-User-Manual.pdf | tee dist/pdfinfo.txt
+          pages="$(pdfinfo dist/OS-anything-User-Manual.pdf | awk '/^Pages:/ {print $2}')"
+          test -n "$pages"
+          test "$pages" -ge 60
+          echo "Verified manual length: $pages pages"
+      - name: Upload manual PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: os-anything-user-manual-pdf
+          path: |
+            dist/OS-anything-User-Manual.pdf
+            dist/pdfinfo.txt
+          retention-days: 90
