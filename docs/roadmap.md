@@ -11,12 +11,13 @@ This is a plan, not a claim that features already work.
 
 ## Stage 2 — Minimal Debian base
 - [x] Add Debian 12 Bookworm i386 live-build configuration and package lists.
-- [ ] Build minimal image and verify legacy BIOS boot (not yet run).
+- [x] Build the first Debian Bookworm i386 live image.
+- [ ] Verify legacy BIOS boot from the ISO bootloader.
 - [ ] Test installer, partitioning, GRUB and recovery.
 - [ ] Measure idle RAM, boot time and disk footprint.
 
 ## Stage 3 — Performance-first desktop
-- [x] Define the lightweight X.Org/Openbox/Tint2/PCManFM/LXTerminal package list (image not yet built).
+- [x] Define the lightweight X.Org/Openbox/Tint2/PCManFM/LXTerminal package list.
 - [x] Configure no compositor, disable GTK animations, and set lightweight desktop autostart defaults.
 - [x] Add a minimal Openbox autostart, Tint2 panel, desktop menu and LightDM session defaults.
 - [x] Add Obconf and LXAppearance for basic user customization.
@@ -42,7 +43,7 @@ This is a plan, not a claim that features already work.
 - [x] Add a settings centre, home-directory backup helper and read-only recovery diagnostics.
 - [x] Add a helper to enable optional profiles without editing package lists manually.
 - [ ] Resolve all complete profiles in live-build and test the installed applications.
-- [ ] Verify every package exists for Bookworm i386.
+- [x] Resolve the default image and all six optional package profiles against Bookworm i386 repositories (runtime installation remains untested).
 
 ## Stage 6 — Installer and release
 - [x] Document the Debian Installer live integration request and safe installation procedure.
@@ -70,7 +71,8 @@ This is a plan, not a claim that features already work.
 - [x] Add a hardware suitability report that clearly identifies the PAE requirement.
 - [x] Align website, documentation and desktop accent colours with the black/white/Debian-red identity.
 - [x] Expand automated integration tests and run them successfully in CI.
-- [ ] Build and boot-test the first complete ISO.
+- [x] Build the first complete i386 ISO and structurally inspect its contents.
+- [ ] Boot-test the ISO and graphical desktop.
 
 ## Stage 9 — Build preparation and compatibility
 - [x] Add removable-drive integration packages for PCManFM.
@@ -110,7 +112,7 @@ This is a plan, not a claim that features already work.
 ## Stage 12 — Virtual boot and installer validation
 - [x] Add a QEMU TCG live-kernel/initramfs smoke-test script.
 - [x] Integrate the QEMU test into the ISO build workflow after structural inspection.
-- [ ] Run the QEMU test against the newly built ISO and confirm LightDM starts.
+- [ ] Confirm the QEMU TCG test passes against the latest ISO and LightDM starts.
 - [ ] Exercise the actual ISO bootloader and BIOS menu in a VM.
 - [ ] Test the Debian Installer on a disposable virtual disk and boot the installed system.
 - [ ] Capture genuine screenshots and test the graphical Control Centre.
