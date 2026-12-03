@@ -54,6 +54,7 @@ done
 
 for required in \
     usr/sbin/debian-installer-launcher \
+    usr/bin/su-to-root \
     usr/share/applications/debian-installer-launcher.desktop \
     usr/local/bin/os-anything-settings \
     usr/share/os-anything/scripts/os-anything-settings.sh \
