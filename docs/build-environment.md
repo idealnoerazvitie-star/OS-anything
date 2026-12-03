@@ -27,7 +27,7 @@ Available profiles:
 - `media` — MPV and Audacious.
 - `development` — Geany, Git, Python 3, Make and GCC.
 - `audio` — PipeWire audio, PulseAudio compatibility and Pavucontrol.
-- `optional-tools` — Synaptic, LXRandR and Smartmontools.
+- `optional-tools` — Synaptic, LXRandR, LXInput and Smartmontools.
 
 Enable a profile for the next build:
 
