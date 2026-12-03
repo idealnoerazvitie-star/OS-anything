@@ -123,3 +123,23 @@ Printer support varies by model, protocol and available driver. Some printers wo
 **Practical checks**
 
 Connect one device at a time. Check whether it appears in the system report or device list. Do not install unsigned drivers from unknown websites. Record model numbers and connection type when seeking help.
+
+
+## 16. OS-anything Control Centre
+
+The OS-anything Control Centre is the central menu for desktop settings and common maintenance tools. On the current desktop configuration, press **Super + I** or choose **Control Centre** from the Openbox application menu. The menu uses the small Debian `dialog` program when available. If it is missing or the text mode is requested, the tool provides a numbered terminal menu instead.
+
+The categories group appearance and GTK themes, Openbox window settings, display resolution, keyboard and mouse settings, desktop wallpaper, Tint2 panel configuration, keyboard shortcuts, startup applications, network connections, audio, system reports, hardware suitability, software management, updates, backups and recovery diagnostics. Some settings applications are optional and are checked before launch. If a message says that a tool is missing, enable the appropriate optional package profile in a custom image build rather than assuming the feature is broken.
+
+The audio option opens Pavucontrol when the optional audio profile is installed. Otherwise it falls back to the ALSA terminal mixer. Display and keyboard/mouse settings may require the optional administration profile. Synaptic is optional and requires administrator authentication for package changes.
+
+Some categories open configuration files in the text editor. These files affect the next desktop session. Incorrect XML or Tint2 syntax can prevent settings from loading. Make a copy before editing, change one setting at a time and keep the original file so it can be restored. The Control Centre does not silently change system-wide configuration when you open these editors.
+
+**Practical checks**
+
+- Try **Super + I** and confirm that the Control Centre menu opens.
+- Select an optional tool only after checking that its package is installed.
+- Use the system report and hardware check as read-only diagnostics.
+- Review package changes before confirming an update or software installation.
+- Back up configuration files before editing them manually.
+- Do not treat the presence of a menu entry as proof that a hardware device or installer is supported.
