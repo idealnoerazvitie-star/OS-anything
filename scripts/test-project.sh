@@ -64,6 +64,17 @@ else
     echo "[WARN] python3 unavailable; skipping XML and desktop-entry checks."
 fi
 
+if grep -q 'qemu-system-x86' .github/workflows/build-iso.yml && grep -q 'scripts/test-iso-boot.sh' .github/workflows/build-iso.yml; then
+    pass "ISO build workflow runs the QEMU boot smoke test"
+else
+    fail "ISO build workflow is missing the QEMU boot smoke test"
+fi
+if grep -q 'Reached target.*Graphical Interface' scripts/test-iso-boot.sh && grep -q 'Started.*lightdm' scripts/test-iso-boot.sh; then
+    pass "QEMU smoke test checks graphical login startup markers"
+else
+    fail "QEMU smoke test is missing LightDM or graphical target markers"
+fi
+
 settings_output=$(sh scripts/os-anything-settings.sh --list)
 for option in appearance windows display keyboard desktop panel shortcuts startup network audio report hardware software updates backup recovery exit; do
     if printf '%s\n' "$settings_output" | grep -q "^$option|"; then
