@@ -54,10 +54,10 @@ else
     fail "manual PDF builder Python syntax"
 fi
 manual_chapters=$(grep -hE '^## [0-9]+\.' docs/manual/part-*.md | wc -l | tr -d ' ')
-if [ "$manual_chapters" -ge 60 ]; then
-    pass "manual contains at least 60 chapters ($manual_chapters)"
+if [ "$manual_chapters" -eq 62 ]; then
+    pass "manual contains all 62 chapters"
 else
-    fail "manual contains fewer than 60 chapters ($manual_chapters)"
+    fail "manual chapter count is not 62 ($manual_chapters)"
 fi
 
 else
