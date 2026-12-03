@@ -11,6 +11,11 @@ This document describes the release gate. It does not claim that the installer o
 
 The Debian 12 i386 base is a legacy target. Establish a security-maintenance and migration plan before publishing a long-lived release. Do not promise compatibility with every 32-bit processor.
 
+
+## Latest development evidence
+
+The [2026-12-03 development build record](releases/2026-12-03-development-build.md) documents a successful ISO build, structural inspection and SHA-256. The inspector found the Debian Installer launcher package and the Control Centre files in the live filesystem. This does not verify that the installer actually launches or completes. A separate QEMU TCG test boots the extracted live kernel/initramfs and checks for LightDM startup; it does not test the ISO bootloader or a full installation. Keep all release checkboxes below open until the corresponding tests have actually passed.
+
 ## Installer behavior
 
 The live-build configuration requests the Debian Installer live integration using `--debian-installer live`. This is a configuration request, not proof that a usable installer is present in the resulting image. Confirm the actual installer launcher and its package dependencies in the built ISO.
