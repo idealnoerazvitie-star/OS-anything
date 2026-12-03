@@ -97,6 +97,13 @@ if grep -q 'dpkg-query --admindir=chroot/var/lib/dpkg' .github/workflows/build-i
 else
     fail "ISO workflow is missing the installed package manifest evidence"
 fi
+if grep -q 'os-anything-validation-evidence' .github/workflows/build-iso.yml &&
+   grep -q 'bios-boot.log' .github/workflows/build-iso.yml &&
+   grep -q 'qemu-boot.log' .github/workflows/build-iso.yml; then
+    pass "ISO workflow uploads compact, long-retention validation evidence"
+else
+    fail "ISO workflow is missing the compact validation evidence artifact"
+fi
 if grep -q 'docker run --privileged --rm -i' .github/workflows/build-iso.yml &&
    grep -q "bash -euxo pipefail -s <<'CONTAINER_SCRIPT'" .github/workflows/build-iso.yml; then
     pass "ISO Docker build keeps stdin open for its quoted build-script heredoc"
