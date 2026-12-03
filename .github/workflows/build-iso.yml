@@ -70,3 +70,17 @@ jobs:
             chroot/var/log/apt/term.log
           if-no-files-found: warn
           retention-days: 14
+      - name: Upload compact validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: os-anything-validation-evidence
+          path: |
+            build.log
+            bios-boot.log
+            qemu-boot.log
+            iso.sha256
+            installed-packages.tsv
+            installed-packages.sha256
+          if-no-files-found: warn
+          retention-days: 90
