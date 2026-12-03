@@ -142,10 +142,12 @@ while :; do
         startup) open_config "$USER_CONFIG/openbox/autostart" ;;
         network) launch_gui nm-connection-editor nm-connection-editor ;;
         audio)
-            if command -v alsamixer >/dev/null 2>&1; then
+            if command -v pavucontrol >/dev/null 2>&1; then
+                launch_gui pavucontrol pavucontrol
+            elif command -v alsamixer >/dev/null 2>&1; then
                 alsamixer
             else
-                message "ALSA mixer is not installed. Check the alsa-utils package."
+                message "No audio mixer is installed. Check alsa-utils or enable the optional audio profile."
             fi
             ;;
         report) run_script /usr/local/bin/os-anything-system-report ;;
