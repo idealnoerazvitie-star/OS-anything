@@ -14,7 +14,7 @@ The Debian 12 i386 base is a legacy target. Establish a security-maintenance and
 
 ## Latest development evidence
 
-The [2026-12-03 development build record](releases/2026-12-03-development-build.md) documents a successful ISO build, structural inspection and SHA-256. The inspector found the Debian Installer launcher package and the Control Centre files in the live filesystem. This does not verify that the installer actually launches or completes. The build workflow now includes a QEMU TCG test that boots the extracted live kernel/initramfs and checks for LightDM startup. Record its result separately. It does not test the ISO bootloader or a full installation. It does not test the ISO bootloader or a full installation. Keep all release checkboxes below open until the corresponding tests have actually passed.
+The [2026-12-03 development build record](releases/2026-12-03-development-build.md) documents the latest successful ISO build, structural inspection and SHA-256. The inspector found the Debian Installer launcher package and the Control Centre files in the live filesystem. The QEMU TCG test passed: the extracted live kernel/initramfs started and systemd reached LightDM after approximately 105 seconds. This does not test the ISO bootloader, visible graphical greeter, installer completion or physical hardware. Keep the corresponding release checkboxes below open until those tests have actually passed.
 
 ## Installer behavior
 
