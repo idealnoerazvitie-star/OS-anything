@@ -95,7 +95,8 @@ This is a plan, not a claim that features already work.
 - [x] Add a dedicated ISO inspection script and a one-time Debian 12 build workflow.
 - [x] Confirm the isolated resolver succeeds in CI with Debian archive signature verification enabled.
 - [x] Inspect the generated ISO for live-system and installer launcher components after a real build.
-- [x] Boot the live kernel/initramfs in QEMU TCG and verify LightDM starts (105 seconds in the latest run).\n- [ ] Boot-test the ISO bootloader and installer in a BIOS virtual machine.
+- [x] Boot the live kernel/initramfs in QEMU TCG and verify LightDM starts (105 seconds in the latest run).
+- [ ] Boot-test the ISO bootloader and installer in a BIOS virtual machine.
 - [ ] Test installation to a disposable virtual disk and boot the installed system.
 
 ## Stage 11 — Control Centre and Settings
