@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=OS-anything Settings
-Comment=Configure appearance, windows, display, network and audio
+Name=OS-anything Control Centre
+Comment=Manage desktop settings, devices, network, audio and system tools
 Exec=lxterminal -e sh /usr/local/bin/os-anything-settings
 Icon=preferences-system
 Terminal=false
