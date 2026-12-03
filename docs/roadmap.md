@@ -57,7 +57,7 @@ This is a plan, not a claim that features already work.
 - [ ] Publish verified hardware compatibility results.
 
 ## Stage 7 — Website and manual
-- [x] Expand the user manual into 61 practical chapters across four parts.
+- [x] Expand the user manual into 62 practical chapters across four parts.
 - [x] Add a dedicated documentation page and companion technical references.
 - [x] Add conceptual system, installation-safety and profile-flow diagrams.
 - [x] Expand website explanations of desktop, utilities, hardware limits and release status.
