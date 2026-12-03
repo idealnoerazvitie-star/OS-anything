@@ -48,6 +48,18 @@ if errors:
 print("Desktop entry metadata and launcher paths are valid.")
 PY
     then pass "desktop entry metadata and launcher paths"; else fail "desktop entry validation"; fi
+if python3 -m py_compile scripts/build-manual-pdf.py; then
+    pass "manual PDF builder Python syntax"
+else
+    fail "manual PDF builder Python syntax"
+fi
+manual_chapters=$(grep -hE '^## [0-9]+\\.' docs/manual/part-*.md | wc -l | tr -d ' ')
+if [ "$manual_chapters" -ge 60 ]; then
+    pass "manual contains at least 60 chapters ($manual_chapters)"
+else
+    fail "manual contains fewer than 60 chapters ($manual_chapters)"
+fi
+
 else
     echo "[WARN] python3 unavailable; skipping XML and desktop-entry checks."
 fi
