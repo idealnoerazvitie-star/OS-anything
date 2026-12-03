@@ -39,7 +39,7 @@ This is a plan, not a claim that features already work.
 - [ ] Add compilation and runtime tests.
 
 ## Stage 5 — Applications and OS utilities
-- [x] Add opt-in web, office, media, development and audio package profiles (package availability still needs i386 build verification).
+- [x] Add opt-in web, office, media, development and audio package profiles.
 - [x] Add a settings centre, home-directory backup helper and read-only recovery diagnostics.
 - [x] Add a helper to enable optional profiles without editing package lists manually.
 - [ ] Resolve all complete profiles in live-build and test the installed applications.
