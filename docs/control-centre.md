@@ -19,7 +19,7 @@ Configuration editors operate on the current user's files under ~/.config. Make 
 
 ## Connectivity and audio
 - **Network connections:** opens NetworkManager's connection editor.
-- **Audio mixer:** opens ALSA's terminal mixer. The optional audio profile adds PipeWire and Pavucontrol; it is not required for the basic ALSA mixer.
+- **Audio mixer:** opens Pavucontrol when the optional audio profile is installed; otherwise it falls back to ALSA's terminal mixer. The optional profile adds PipeWire and Pavucontrol; it is not required for basic ALSA controls.
 
 ## System and maintenance
 - **System information:** runs the read-only system report.
