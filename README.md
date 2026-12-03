@@ -58,7 +58,7 @@ The project still needs a security-maintenance and migration plan for its Debian
 - `profiles/` — opt-in package bundles
 - `config/` — live-build package lists and desktop configuration
 - `docs/` — architecture, roadmap, compatibility and release notes
-- `docs/manual/` — four parts of the 61-chapter user manual
+- `docs/manual/` — four parts of the 62-chapter user manual
 - `website/` — project website and documentation portal
 
 ## Testing and release status
