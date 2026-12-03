@@ -112,6 +112,7 @@ This is a plan, not a claim that features already work.
 
 ## Stage 12 — Virtual boot and installer validation
 - [x] Add a QEMU TCG live-kernel/initramfs smoke-test script.
+- [x] Add a QEMU legacy-BIOS boot-menu screenshot and OCR smoke-test script.
 - [x] Integrate the QEMU test into the ISO build workflow after structural inspection.
 - [x] Confirm the QEMU TCG test passes against the latest ISO and LightDM starts (run 47111880589; approximately 105 seconds).
 - [ ] Exercise the actual ISO bootloader and BIOS menu in a VM.
