@@ -77,6 +77,19 @@ if grep -q 'Reached target.*Graphical Interface' scripts/test-iso-boot.sh && gre
 else
     fail "QEMU smoke test is missing LightDM or graphical target markers"
 fi
+if grep -q 'scripts/test-iso-bios-boot.sh' .github/workflows/build-iso.yml &&
+   grep -q 'tesseract-ocr' .github/workflows/build-iso.yml &&
+   grep -q 'socat' .github/workflows/build-iso.yml; then
+    pass "ISO workflow includes the legacy BIOS boot-menu test and its tools"
+else
+    fail "ISO workflow is missing legacy BIOS boot-menu validation"
+fi
+if grep -Fq 'screendump' scripts/test-iso-bios-boot.sh &&
+   grep -Fq 'tesseract' scripts/test-iso-bios-boot.sh; then
+    pass "BIOS boot test captures and checks the actual boot screen"
+else
+    fail "BIOS boot test is missing screen capture or OCR validation"
+fi
 if grep -q 'dpkg-query --admindir=chroot/var/lib/dpkg' .github/workflows/build-iso.yml &&
    grep -q 'installed-packages.tsv' .github/workflows/build-iso.yml &&
    grep -q 'installed-packages.sha256' .github/workflows/build-iso.yml; then
