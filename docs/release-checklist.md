@@ -55,9 +55,9 @@ Review the complete build log. Do not ignore package resolution failures or warn
 
 After a successful build, create metadata:
 
-    sh scripts/prepare-release.sh 0.1.0 live-image-i386.hybrid.iso
+    sh scripts/prepare-release.sh 0.1.0 live-image-i386.hybrid.iso installed-packages.tsv
 
-Replace the example ISO path with the actual generated file. The script copies the image into `releases/0.1.0/`, computes SHA-256 and records the package-list inputs. The package input file is not an exact manifest of installed package versions.
+Replace the example ISO path with the actual generated file. The script copies the image into `releases/0.1.0/`, computes SHA-256 and records the package-list inputs. When the third argument is supplied, it also copies the exact installed-package manifest and includes its checksum. `PACKAGE-INPUTS.txt` remains a record of requested package names, not installed versions.
 
 Verify the checksum after copying the ISO to its distribution location:
 
