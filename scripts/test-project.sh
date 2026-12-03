@@ -60,6 +60,14 @@ for option in appearance windows display keyboard desktop panel shortcuts startu
         fail "Control Centre menu option missing: $option"
     fi
 done
+fallback_output=$(printf '17\\n' | sh scripts/os-anything-settings.sh --text 2>&1) || fallback_status=$?
+fallback_status=${fallback_status:-0}
+if [ "$fallback_status" -eq 0 ] && printf '%s\\n' "$fallback_output" | grep -q "OS-anything Control Centre" && printf '%s\\n' "$fallback_output" | grep -q "Close Control Centre"; then
+    pass "Control Centre plain-text fallback opens and exits"
+else
+    fail "Control Centre plain-text fallback did not complete"
+fi
+
 if cmp -s scripts/os-anything-settings.sh config/includes.chroot/usr/share/os-anything/scripts/os-anything-settings.sh; then
     pass "source and installed Control Centre scripts match"
 else
