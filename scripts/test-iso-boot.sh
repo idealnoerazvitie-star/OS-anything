@@ -42,7 +42,7 @@ qemu-system-i386 \
     -smp 1 \
     -kernel "$tmp/vmlinuz" \
     -initrd "$tmp/initrd.img" \
-    -append "boot=live components noeject noprompt console=ttyS0,115200n8" \
+    -append "boot=live components noeject noprompt systemd.show_status=1 systemd.log_target=console console=ttyS0,115200n8" \
     -cdrom "$ISO" \
     -boot order=d \
     -display none \
