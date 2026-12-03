@@ -9,7 +9,7 @@ if [ "$#" -ne 1 ]; then
 fi
 ISO=$1
 [ -f "$ISO" ] || { echo "ISO file not found: $ISO" >&2; exit 1; }
-for tool in xorriso qemu-system-i386 timeout grep tail; do
+for tool in xorriso qemu-system-i386 grep tail sleep; do
     command -v "$tool" >/dev/null 2>&1 || {
         echo "Required boot-test tool is missing: $tool" >&2
         exit 1
@@ -17,7 +17,16 @@ for tool in xorriso qemu-system-i386 timeout grep tail; do
 done
 
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/os-anything-qemu.XXXXXX")
-cleanup() { rm -rf "$tmp"; }
+qemu_pid=
+cleanup() {
+    if [ -n "$qemu_pid" ]; then
+        kill -TERM "$qemu_pid" 2>/dev/null || true
+        sleep 1
+        kill -KILL "$qemu_pid" 2>/dev/null || true
+        wait "$qemu_pid" 2>/dev/null || true
+    fi
+    rm -rf "$tmp"
+}
 trap cleanup EXIT HUP INT TERM
 
 xorriso -osirrox on -indev "$ISO" -extract /live/vmlinuz "$tmp/vmlinuz" >/dev/null 2>&1
@@ -26,8 +35,7 @@ xorriso -osirrox on -indev "$ISO" -extract /live/initrd.img "$tmp/initrd.img" >/
 [ -s "$tmp/initrd.img" ] || { echo "Could not extract live initramfs from ISO." >&2; exit 1; }
 
 echo "Starting Debian live system in QEMU (TCG, 2 GiB RAM, PAE CPU)..."
-qemu_status=0
-timeout --signal=TERM --kill-after=15s 360s qemu-system-i386 \
+qemu-system-i386 \
     -machine pc,accel=tcg \
     -cpu max \
     -m 2048 \
@@ -42,15 +50,44 @@ timeout --signal=TERM --kill-after=15s 360s qemu-system-i386 \
     -monitor none \
     -nic none \
     -no-reboot \
-    -no-shutdown >"$tmp/qemu.log" 2>&1 || qemu_status=$?
+    -no-shutdown >"$tmp/qemu.log" 2>&1 &
+qemu_pid=$!
 
-if grep -Eiq 'Started Light Display Manager|Started lightdm\.service|Reached target Graphical Interface' "$tmp/serial.log" 2>/dev/null; then
-    echo "QEMU live boot passed: systemd reached the graphical display manager."
-    echo "This verifies a virtual BIOS/live-session boot path, not physical hardware or installer completion."
+elapsed=0
+qemu_status=0
+booted=0
+while [ "$elapsed" -lt 360 ]; do
+    if grep -Eiq 'Started Light Display Manager|Started lightdm\.service|Reached target Graphical Interface' "$tmp/serial.log" 2>/dev/null; then
+        booted=1
+        break
+    fi
+    if ! kill -0 "$qemu_pid" 2>/dev/null; then
+        if wait "$qemu_pid"; then qemu_status=0; else qemu_status=$?; fi
+        qemu_pid=
+        break
+    fi
+    sleep 5
+    elapsed=$((elapsed + 5))
+done
+
+if [ "$booted" -eq 1 ]; then
+    kill -TERM "$qemu_pid" 2>/dev/null || true
+    wait "$qemu_pid" 2>/dev/null || true
+    qemu_pid=
+    echo "QEMU live boot passed: systemd reached the graphical display manager after approximately $elapsed seconds."
+    echo "This verifies a virtual live-kernel boot path, not the ISO bootloader, physical hardware or installer completion."
     exit 0
 fi
 
-echo "QEMU did not report the graphical display manager starting (QEMU status: $qemu_status)." >&2
+if [ -n "$qemu_pid" ]; then
+    kill -TERM "$qemu_pid" 2>/dev/null || true
+    sleep 2
+    kill -KILL "$qemu_pid" 2>/dev/null || true
+    wait "$qemu_pid" 2>/dev/null || true
+    qemu_pid=
+fi
+
+echo "QEMU did not report the graphical display manager starting (QEMU status: $qemu_status; waited ${elapsed}s)." >&2
 if [ -f "$tmp/serial.log" ]; then
     echo "--- Last serial output ---" >&2
     tail -n 80 "$tmp/serial.log" >&2
