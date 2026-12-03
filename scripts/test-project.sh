@@ -86,10 +86,329 @@ if cmp -s scripts/os-anything-settings.sh config/includes.chroot/usr/share/os-an
 else
     fail "source and installed Control Centre scripts differ"
 fi
-if grep -q '^dialog$' config/package-lists/desktop.list.chroot; then
+if grep -q '^dialogif grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
+    pass "optional keyboard and mouse settings package is listed"
+else
+    fail "optional keyboard and mouse settings package is missing"
+fi
+
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
+if [ -f scripts/os-anything-hardware-check.sh ]; then
+    hardware_status=0
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing"
+fi
+
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
+[ "$failed" -eq 0 ] || exit 1
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
+ config/package-lists/desktop.list.chroot; then
     pass "dialog menu dependency is included in desktop image"
 else
     fail "dialog menu dependency is missing from desktop image"
+fi
+
+if grep -q 'key="W-i"' config/includes.chroot/etc/skel/.config/openbox/rc.xml; then
+    pass "Control Centre Super+I keyboard shortcut is configured"
+else
+    fail "Control Centre Super+I keyboard shortcut is missing"
+fi
+if grep -q 'label="Control Centre"' config/includes.chroot/etc/skel/.config/openbox/menu.xml; then
+    pass "Control Centre is present in the Openbox application menu"
+else
+    fail "Control Centre is missing from the Openbox application menu"
+fi
+if [ -f config/includes.chroot/usr/share/applications/os-anything-settings.desktop ] &&
+   grep -q '^Name=OS-anything Control Centreif grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
+    pass "optional keyboard and mouse settings package is listed"
+else
+    fail "optional keyboard and mouse settings package is missing"
+fi
+
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
+if [ -f scripts/os-anything-hardware-check.sh ]; then
+    hardware_status=0
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing"
+fi
+
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
+[ "$failed" -eq 0 ] || exit 1
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
+ config/includes.chroot/usr/share/applications/os-anything-settings.desktop &&
+   grep -q '^Exec=lxterminal -e sh /usr/local/bin/os-anything-settingsif grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
+    pass "optional keyboard and mouse settings package is listed"
+else
+    fail "optional keyboard and mouse settings package is missing"
+fi
+
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
+if [ -f scripts/os-anything-hardware-check.sh ]; then
+    hardware_status=0
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing"
+fi
+
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
+[ "$failed" -eq 0 ] || exit 1
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
+ config/includes.chroot/usr/share/applications/os-anything-settings.desktop; then
+    pass "Control Centre desktop application entry is configured"
+else
+    fail "Control Centre desktop application entry is missing or invalid"
+fi
+if grep -q '^pipewire-audioif grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
+    pass "optional keyboard and mouse settings package is listed"
+else
+    fail "optional keyboard and mouse settings package is missing"
+fi
+
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
+if [ -f scripts/os-anything-hardware-check.sh ]; then
+    hardware_status=0
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing"
+fi
+
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
+[ "$failed" -eq 0 ] || exit 1
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
+ profiles/audio.list.chroot &&
+   grep -q '^pipewire-pulseif grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
+    pass "optional keyboard and mouse settings package is listed"
+else
+    fail "optional keyboard and mouse settings package is missing"
+fi
+
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
+if [ -f scripts/os-anything-hardware-check.sh ]; then
+    hardware_status=0
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing"
+fi
+
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
+[ "$failed" -eq 0 ] || exit 1
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
+ profiles/audio.list.chroot &&
+   grep -q '^wireplumberif grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
+    pass "optional keyboard and mouse settings package is listed"
+else
+    fail "optional keyboard and mouse settings package is missing"
+fi
+
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
+if [ -f scripts/os-anything-hardware-check.sh ]; then
+    hardware_status=0
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing"
+fi
+
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
+[ "$failed" -eq 0 ] || exit 1
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
+ profiles/audio.list.chroot &&
+   grep -q '^pavucontrolif grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
+    pass "optional keyboard and mouse settings package is listed"
+else
+    fail "optional keyboard and mouse settings package is missing"
+fi
+
+if command -v mktemp >/dev/null 2>&1; then
+    profile_test_dir=$(mktemp -d "/tmp/os-anything-profile-test.XXXXXX")
+    mkdir -p "$profile_test_dir/scripts" "$profile_test_dir/profiles" "$profile_test_dir/config/package-lists"
+    cp scripts/enable-profile.sh "$profile_test_dir/scripts/enable-profile.sh"
+    cp profiles/audio.list.chroot "$profile_test_dir/profiles/audio.list.chroot"
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null); then
+        if cmp -s "$profile_test_dir/profiles/audio.list.chroot" "$profile_test_dir/config/package-lists/audio.list.chroot"; then
+            pass "optional profile enable helper copies the audio profile"
+        else
+            fail "optional profile enable helper copied incorrect content"
+        fi
+    else
+        fail "optional profile enable helper failed"
+    fi
+    if (cd "$profile_test_dir" && sh scripts/enable-profile.sh audio >/dev/null 2>&1); then
+        fail "optional profile enable helper overwrote an existing profile without --force"
+    else
+        pass "optional profile enable helper protects existing profile configuration"
+    fi
+    rm -rf "$profile_test_dir"
+else
+    echo "[WARN] mktemp unavailable; skipping isolated profile-helper tests."
+fi
+
+if [ -f scripts/os-anything-hardware-check.sh ]; then
+    hardware_status=0
+    hardware_output=$(sh scripts/os-anything-hardware-check.sh 2>&1) || hardware_status=$?
+    if [ "$hardware_status" -eq 0 ] && printf '%s\n' "$hardware_output" | grep -q "PAE"; then pass "hardware check runs and reports PAE status"; else fail "hardware check execution or PAE output"; fi
+else
+    fail "hardware check script is missing"
+fi
+
+printf '\nStatic and smoke checks: %s; failures: %s\n' "$checked" "$failed"
+[ "$failed" -eq 0 ] || exit 1
+echo "Checks passed. No ISO build, package installation, partition change or boot test was performed."
+ profiles/audio.list.chroot; then
+    pass "optional PipeWire audio profile includes its complete desktop stack"
+else
+    fail "optional PipeWire audio profile is incomplete"
+fi
+if grep -q 'command -v pavucontrol' scripts/os-anything-settings.sh &&
+   grep -q 'command -v alsamixer' scripts/os-anything-settings.sh; then
+    pass "Control Centre supports graphical and terminal audio mixer fallbacks"
+else
+    fail "Control Centre audio mixer fallback logic is missing"
 fi
 if grep -q '^lxinput$' profiles/optional-tools.list.chroot; then
     pass "optional keyboard and mouse settings package is listed"
