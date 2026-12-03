@@ -172,6 +172,12 @@ if grep -Fq 'usr/sbin/debian-installer-launcher' scripts/inspect-live-iso.sh &&
 else
     fail "ISO inspector is missing Debian Installer file checks"
 fi
+if grep -Fq 'install/gtk/initrd.gz' scripts/inspect-live-iso.sh &&
+   grep -Fq 'install/initrd.gz' scripts/inspect-live-iso.sh; then
+    pass "ISO inspector verifies a Debian Installer initrd for the live launcher"
+else
+    fail "ISO inspector does not verify the Debian Installer initrd payload"
+fi
 if [ -f config/includes.chroot/usr/share/applications/os-anything-settings.desktop ] &&
    grep -qx 'Name=OS-anything Control Centre' config/includes.chroot/usr/share/applications/os-anything-settings.desktop &&
    grep -qx 'Exec=lxterminal -e sh /usr/local/bin/os-anything-settings' config/includes.chroot/usr/share/applications/os-anything-settings.desktop; then
