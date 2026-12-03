@@ -1,1 +1,1 @@
-Stage 11 Control Centre integration ISO build. This trigger file is not consumed by the image.
+Stage 12: rebuild i386 ISO, structurally inspect it, then boot the live kernel/initramfs under QEMU TCG and verify LightDM startup.
