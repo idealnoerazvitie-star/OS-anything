@@ -9,7 +9,7 @@ if [ "$#" -ne 1 ]; then
 fi
 ISO=$1
 [ -f "$ISO" ] || { echo "ISO file not found: $ISO" >&2; exit 1; }
-for tool in xorriso qemu-system-i386 grep tail sleep; do
+for tool in xorriso qemu-system-i386 grep tail sleep ps; do
     command -v "$tool" >/dev/null 2>&1 || {
         echo "Required boot-test tool is missing: $tool" >&2
         exit 1
@@ -61,7 +61,7 @@ while [ "$elapsed" -lt 360 ]; do
         booted=1
         break
     fi
-    if ! kill -0 "$qemu_pid" 2>/dev/null; then
+    if ! kill -0 "$qemu_pid" 2>/dev/null || ps -o stat= -p "$qemu_pid" 2>/dev/null | grep -q '^[[:space:]]*Z'; then
         if wait "$qemu_pid"; then qemu_status=0; else qemu_status=$?; fi
         qemu_pid=
         break
@@ -72,6 +72,8 @@ done
 
 if [ "$booted" -eq 1 ]; then
     kill -TERM "$qemu_pid" 2>/dev/null || true
+    sleep 2
+    kill -KILL "$qemu_pid" 2>/dev/null || true
     wait "$qemu_pid" 2>/dev/null || true
     qemu_pid=
     echo "QEMU live boot passed: systemd reached the graphical display manager after approximately $elapsed seconds."
