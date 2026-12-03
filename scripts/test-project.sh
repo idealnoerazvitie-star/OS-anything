@@ -84,6 +84,13 @@ if grep -q 'scripts/test-iso-bios-boot.sh' .github/workflows/build-iso.yml &&
 else
     fail "ISO workflow is missing legacy BIOS boot-menu validation"
 fi
+if grep -q 'debian-installer-launcher --help' .github/workflows/build-iso.yml &&
+   grep -q "'live' plugin" .github/workflows/build-iso.yml &&
+   grep -q 'installer-launcher-help.log' .github/workflows/build-iso.yml; then
+    pass "ISO workflow smoke-tests the Debian Installer live plugin"
+else
+    fail "ISO workflow is missing the Debian Installer launcher CLI smoke test"
+fi
 if grep -Fq 'screendump' scripts/test-iso-bios-boot.sh &&
    grep -Fq 'tesseract' scripts/test-iso-bios-boot.sh; then
     pass "BIOS boot test captures and checks the actual boot screen"
