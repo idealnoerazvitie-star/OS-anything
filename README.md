@@ -79,6 +79,7 @@ Do not install this development image on a computer containing important data. A
 - [Development roadmap](docs/roadmap.md)
 - [Performance policy](docs/performance.md)
 - [Hardware compatibility](docs/hardware-compatibility.md)
+- [Development ISO build record](docs/releases/2026-12-03-development-build.md)
 - [Release checklist](docs/release-checklist.md)
 
 Project-created code and documentation are intended for GPL-3.0-or-later unless stated otherwise. Third-party packages retain their own licences.
