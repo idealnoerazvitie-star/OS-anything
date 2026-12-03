@@ -33,6 +33,8 @@ if [ "${1:-}" = "--list" ]; then
     show_options
     exit 0
 fi
+FORCE_TEXT=0
+[ "${1:-}" = "--text" ] && FORCE_TEXT=1
 
 message() {
     printf '\n%s\n' "$1"
@@ -104,7 +106,7 @@ EOF
 }
 
 while :; do
-    if command -v dialog >/dev/null 2>&1; then
+    if [ "$FORCE_TEXT" -eq 0 ] && command -v dialog >/dev/null 2>&1; then
         choice=$(dialog --clear --backtitle "OS-anything · Settings" --title "$TITLE" \
             --menu "Choose a category. Optional tools are identified in their descriptions." \
             24 78 17 \
