@@ -2,7 +2,7 @@
 
 A lightweight, free and open-source Debian-based Linux distribution project for older computers.
 
-**Status: early development. The first i386 ISO has been built and structurally inspected; live boot and installation remain unverified.**
+**Status: early development. The i386 ISO has been built and structurally inspected, and its live kernel/initramfs reached LightDM in QEMU. The ISO bootloader, installer, visible desktop and physical hardware remain unverified.**
 
 ## Goals
 - Target legacy 32-bit x86 (i386) computers first, while documenting CPU and hardware limits.
