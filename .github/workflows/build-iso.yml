@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "build/trigger-iso-build"
+  workflow_dispatch:
 
 permissions:
   contents: read
