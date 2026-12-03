@@ -58,6 +58,9 @@ The latest Debian Bookworm i386 hybrid ISO build completed successfully in [QEMU
 
 ## Virtual boot smoke tests
 
+
+The ISO inspector also checks that the Debian Installer initrd exists at `install/gtk/initrd.gz` or `install/initrd.gz` and that its gzip stream is intact. It verifies the installer launcher executable, desktop entry, `su-to-root` helper and explicit Openbox menu item. These are payload checks only; the installer has not yet been launched or used to complete an installation.
+
 The CI ISO workflow runs two separate QEMU checks after building and structurally inspecting the image:
 
 - `scripts/test-iso-bios-boot.sh IMAGE.iso` starts the ISO through a virtual legacy BIOS, captures the virtual framebuffer through the QEMU monitor and uses Tesseract OCR to look for the Debian live boot screen. The workflow installs `qemu-system-x86`, `socat` and `tesseract-ocr` for this check.
