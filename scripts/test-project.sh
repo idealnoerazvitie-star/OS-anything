@@ -53,7 +53,7 @@ if python3 -m py_compile scripts/build-manual-pdf.py; then
 else
     fail "manual PDF builder Python syntax"
 fi
-manual_chapters=$(grep -hE '^## [0-9]+\\.' docs/manual/part-*.md | wc -l | tr -d ' ')
+manual_chapters=$(grep -hE '^## [0-9]+\.' docs/manual/part-*.md | wc -l | tr -d ' ')
 if [ "$manual_chapters" -ge 60 ]; then
     pass "manual contains at least 60 chapters ($manual_chapters)"
 else
