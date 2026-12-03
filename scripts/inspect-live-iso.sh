@@ -45,7 +45,7 @@ done
 
 status_file=$tmp/dpkg-status
 unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" var/lib/dpkg/status > "$status_file"
-for package in debian-installer-launcher dialog; do
+for package in debian-installer-launcher dialog menu sudo; do
     if ! grep -A 8 "^Package: $package$" "$status_file" | grep -q '^Status: install ok installed$'; then
         echo "Required package is not installed in the live image: $package" >&2
         exit 1
@@ -53,6 +53,8 @@ for package in debian-installer-launcher dialog; do
 done
 
 for required in \
+    usr/sbin/debian-installer-launcher \
+    usr/share/applications/debian-installer-launcher.desktop \
     usr/local/bin/os-anything-settings \
     usr/share/os-anything/scripts/os-anything-settings.sh \
     usr/share/applications/os-anything-settings.desktop \
@@ -66,11 +68,15 @@ done
 unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" usr/share/os-anything/scripts/os-anything-settings.sh | grep -q 'Control Centre'
 unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/rc.xml | grep -q 'W-i'
 unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/menu.xml | grep -q 'Control Centre'
+unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/menu.xml | grep -q 'Install OS-anything'
+unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/menu.xml | grep -q 'su-to-root -X -c /usr/sbin/debian-installer-launcher'
 
 echo "ISO inspection passed:"
 echo "- ISO9660 filesystem and El Torito boot record present"
 echo "- Live kernel, initramfs and squashfs present"
-echo "- Debian Installer launcher and dialog packages installed"
+echo "- Debian Installer launcher, menu, sudo and dialog packages installed"
+echo "- Debian Installer launcher executable and desktop entry present"
+echo "- Openbox menu contains the explicit Install OS-anything entry"
 echo "- Control Centre launcher, script, desktop entry and Openbox configuration present"
 echo "- Super+I shortcut and Control Centre menu entry present"
 echo "This inspection does not prove that the ISO boots or that installation completes."
