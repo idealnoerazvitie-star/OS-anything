@@ -41,7 +41,11 @@ jobs:
               test -n "$ISO"
               sh scripts/inspect-live-iso.sh "$ISO"
               sh scripts/test-iso-boot.sh "$ISO" 2>&1 | tee qemu-boot.log
+              dpkg-query --admindir=chroot/var/lib/dpkg -W -f='${db:Status-Abbrev}\\t${binary:Package}\\t${Version}\\t${Architecture}\\n' | awk -F '\\t' '$1 ~ /^ii/ { print $2 "\\t" $3 "\\t" $4 }' | sort -k1,1 > installed-packages.tsv
+              test -s installed-packages.tsv
+              awk -F '\\t' '$1 == "openbox" { found=1 } END { exit !found }' installed-packages.tsv
               sha256sum "$ISO" | tee iso.sha256
+              sha256sum installed-packages.tsv | tee installed-packages.sha256
             '
       - name: Upload ISO and build evidence
         if: always()
@@ -52,6 +56,8 @@ jobs:
             ./*.iso
             build.log
             qemu-boot.log
+            installed-packages.tsv
+            installed-packages.sha256
             iso.sha256
             chroot/debootstrap/debootstrap.log
             chroot/var/log/apt/term.log
