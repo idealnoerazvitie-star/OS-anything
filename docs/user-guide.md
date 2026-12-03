@@ -6,7 +6,7 @@ This is the expanded beginner's manual for the OS-anything project. It is now ex
 
 > **Important status notice:** OS-anything is still in development. A Debian 12 Bookworm i386 ISO has been built and structurally inspected. Its extracted live kernel/initramfs also passed a QEMU TCG boot test to LightDM; the ISO bootloader, visible desktop, installer and physical hardware remain unverified. The initial target is Debian 12 Bookworm i386 with the 686-pae kernel flavour, which requires a PAE-capable processor. The installer, installed-system bootloader, hardware support and all optional application profiles still require real build and hardware testing. Do not install development images on a computer containing data you need.
 
-The latest development build record documents the successful QEMU live-kernel/initramfs test and the remaining bootloader, installer and hardware validation gaps: [2026-12-03 development build](releases/2026-12-03-development-build.md).
+The latest development build record documents the successful QEMU live-kernel/initramfs test and the remaining bootloader, installer and hardware validation gaps: [2026-12-03 development build](releases/2026-12-03-development-build.md). The generated PDF cover repeats this distinction so a printed copy does not imply that the ISO bootloader or installer has been validated.
 
 ## Read the manual
 
