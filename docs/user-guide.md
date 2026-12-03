@@ -4,7 +4,7 @@
 
 This is the expanded beginner's manual for the OS-anything project. It is designed to become the project's 50–60-page user book when formatted for print. Exact pagination depends on page size, font, margins and screenshots; no final page count is claimed until a PDF is typeset and checked.
 
-> **Important status notice:** OS-anything is still in development. No stable installable ISO has been released. The initial target is Debian 12 Bookworm i386 with the 686-pae kernel flavour, which requires a PAE-capable processor. The installer, installed-system bootloader, hardware support and all optional application profiles still require real build and hardware testing. Do not install development images on a computer containing data you need.
+> **Important status notice:** OS-anything is still in development. A first Debian 12 Bookworm i386 ISO has been built and structurally inspected, but live boot and installation remain unverified. The initial target is Debian 12 Bookworm i386 with the 686-pae kernel flavour, which requires a PAE-capable processor. The installer, installed-system bootloader, hardware support and all optional application profiles still require real build and hardware testing. Do not install development images on a computer containing data you need.
 
 ## Read the manual
 
@@ -14,6 +14,8 @@ This is the expanded beginner's manual for the OS-anything project. It is design
 4. [Part IV — Security, recovery and reference](manual/part-4-security-recovery-reference.md) — backups, troubleshooting, GRUB, recovery diagnostics, bug reports, licences and release checks.
 
 ## Companion documentation
+
+- [Control Centre guide](control-centre.md)
 
 - [Build environment and package validation](build-environment.md)
 - [Release checklist](release-checklist.md)
