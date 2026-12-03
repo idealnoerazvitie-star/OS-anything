@@ -178,6 +178,11 @@ if grep -Fq 'install/gtk/initrd.gz' scripts/inspect-live-iso.sh &&
 else
     fail "ISO inspector does not verify the Debian Installer initrd payload"
 fi
+if grep -Fq 'gzip -t "$tmp/mnt/$installer_initrd"' scripts/inspect-live-iso.sh; then
+    pass "ISO inspector verifies Debian Installer initrd compression integrity"
+else
+    fail "ISO inspector does not verify Debian Installer initrd compression"
+fi
 if [ -f config/includes.chroot/usr/share/applications/os-anything-settings.desktop ] &&
    grep -qx 'Name=OS-anything Control Centre' config/includes.chroot/usr/share/applications/os-anything-settings.desktop &&
    grep -qx 'Exec=lxterminal -e sh /usr/local/bin/os-anything-settings' config/includes.chroot/usr/share/applications/os-anything-settings.desktop; then
