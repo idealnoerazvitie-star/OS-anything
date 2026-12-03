@@ -41,7 +41,7 @@ The selected `686-pae` kernel requires a PAE-capable CPU. Do not install this de
 
 ## Documentation artifact
 
-The beginner manual contains 62 chapters across four parts. GitHub Actions generated and checked a 63-page A4 PDF: [manual PDF workflow](https://github.com/idealnoerazvitie-star/OS-anything/actions/workflows/manual-pdf.yml).
+The beginner manual contains 62 chapters across four parts. GitHub Actions generated and checked a 63-page A4 PDF: [latest verified manual PDF build](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47116750402).
 
 ## Latest source-quality verification
 
