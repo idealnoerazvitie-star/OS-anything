@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the 61-chapter OS-anything Markdown manual as a print-ready PDF."""
+"""Render the 62-chapter OS-anything Markdown manual as a print-ready PDF."""
 from __future__ import annotations
 
 import html
@@ -92,7 +92,7 @@ def build(output: Path) -> int:
         Spacer(1, 5 * mm),
         Paragraph("Development edition · Debian 12 Bookworm · i386", styles["CoverSub"]),
         Spacer(1, 8 * mm),
-        Paragraph("61 chapters across four practical parts", styles["CoverSub"]),
+        Paragraph("62 chapters across four practical parts", styles["CoverSub"]),
         Spacer(1, 30 * mm),
         Paragraph(
             "<b>Important development notice</b><br/>"
@@ -220,7 +220,7 @@ def build(output: Path) -> int:
         topMargin=17 * mm, bottomMargin=22 * mm,
         title="OS-anything User Manual",
         author="OS-anything Project",
-        subject="61-chapter user manual for the Debian-based i386 OS project",
+        subject="62-chapter user manual for the Debian-based i386 OS project",
     )
     document.build(story, onFirstPage=footer, onLaterPages=footer)
     print(f"Created {output}")
