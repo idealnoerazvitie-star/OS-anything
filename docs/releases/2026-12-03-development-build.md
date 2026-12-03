@@ -29,3 +29,7 @@ This build record does not claim that the ISO bootloader starts, that the graphi
 A QEMU TCG test was added to a later build workflow to boot the live kernel/initramfs and check for LightDM startup. That test is a separate validation step and does not exercise the ISO bootloader or a full installation.
 
 The selected `686-pae` kernel requires a PAE-capable CPU. Do not install this development image on a disk containing data you need.
+
+## Documentation artifact
+
+The beginner manual now contains 62 chapters across four parts. GitHub Actions generated and checked a 63-page A4 PDF: [manual PDF workflow](https://github.com/idealnoerazvitie-star/OS-anything/actions/workflows/manual-pdf.yml).
