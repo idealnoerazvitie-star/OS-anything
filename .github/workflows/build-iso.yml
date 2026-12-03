@@ -44,6 +44,8 @@ jobs:
               ISO="$(find . -maxdepth 1 -type f -name "*.iso" -print -quit)"
               test -n "$ISO"
               sh scripts/inspect-live-iso.sh "$ISO"
+              chroot chroot /usr/sbin/debian-installer-launcher --help > installer-launcher-help.log
+              grep -q "'live' plugin" installer-launcher-help.log
               sh scripts/test-iso-bios-boot.sh "$ISO" 2>&1 | tee bios-boot.log
               sh scripts/test-iso-boot.sh "$ISO" 2>&1 | tee qemu-boot.log
               dpkg-query --admindir=chroot/var/lib/dpkg -W -f='${db:Status-Abbrev}\t${binary:Package}\t${Version}\t${Architecture}\n' | awk -F '\t' '$1 ~ /^ii/ { print $2 "\t" $3 "\t" $4 }' | sort -k1,1 > installed-packages.tsv
@@ -63,6 +65,7 @@ jobs:
             build.log
             qemu-boot.log
             bios-boot.log
+            installer-launcher-help.log
             installed-packages.tsv
             installed-packages.sha256
             iso.sha256
@@ -78,6 +81,7 @@ jobs:
           path: |
             build.log
             bios-boot.log
+            installer-launcher-help.log
             qemu-boot.log
             iso.sha256
             installed-packages.tsv
