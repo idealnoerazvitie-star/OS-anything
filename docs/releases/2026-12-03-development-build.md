@@ -7,7 +7,7 @@ This is a development build record, not a stable release announcement.
 - Build: successful in GitHub Actions using Debian 12 Bookworm live-build
 - Architecture: i386
 - ISO: `live-image-i386.hybrid.iso`
-- Workflow run: [47111880589](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47111880589)
+- QEMU-enabled workflow run: [47111880589](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47111880589)
 - Artifact: [ISO and build evidence](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47111880589/artifacts/15723127861)
 - Artifact retention: 14 days from upload
 - SHA-256: `773ed998b1d89121665f37b504cb9b44665b7cab2659dbd03ebdaaebe197e847`
@@ -22,17 +22,26 @@ The generated ISO passed checks for:
 - OS-anything Control Centre launcher, script and desktop entry
 - Openbox Control Centre menu entry and Super+I keyboard shortcut
 
-## What this does not prove
+## QEMU live-kernel validation
 
-This build record does not claim that the ISO bootloader starts, that the graphical desktop renders, that the installer launches or completes, or that the installed system boots. Physical hardware, networking, audio, graphics and suspend have not been validated.
+The same workflow then booted the extracted live kernel and initramfs under QEMU TCG with the ISO attached as a virtual CD-ROM. The test used 2 GiB of virtual RAM and a PAE-capable virtual CPU. Systemd reached the graphical display manager after approximately **105 seconds**.
 
-A QEMU TCG test was run against this ISO. It booted the extracted live kernel/initramfs and systemd reached the graphical display manager after approximately 105 seconds. This confirms the virtual live-kernel boot path; it does not exercise the ISO bootloader or complete an installation.
+This is a successful virtual live-kernel/initramfs boot test. It does **not** exercise the ISO's El Torito/BIOS bootloader or boot menu. It also does not prove that the graphical greeter or Openbox desktop renders correctly, that the Control Centre works interactively, that the installer launches or completes, or that the installed system boots.
+
+## What remains unverified
+
+- Actual legacy BIOS boot from the ISO bootloader and menu
+- Visible graphical greeter and interactive desktop
+- Control Centre interactive operation
+- Debian Installer launch and complete installation to a disposable disk
+- GRUB installation and installed-system boot
+- Physical hardware, networking, audio, graphics acceleration, suspend and peripheral support
 
 The selected `686-pae` kernel requires a PAE-capable CPU. Do not install this development image on a disk containing data you need.
 
 ## Documentation artifact
 
-The beginner manual now contains 62 chapters across four parts. GitHub Actions generated and checked a 63-page A4 PDF: [manual PDF workflow](https://github.com/idealnoerazvitie-star/OS-anything/actions/workflows/manual-pdf.yml).
+The beginner manual contains 62 chapters across four parts. GitHub Actions generated and checked a 63-page A4 PDF: [manual PDF workflow](https://github.com/idealnoerazvitie-star/OS-anything/actions/workflows/manual-pdf.yml).
 
 ## Latest source-quality verification
 
