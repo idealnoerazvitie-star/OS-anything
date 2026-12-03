@@ -34,6 +34,7 @@ The Control Centre is a lightweight terminal-based settings hub. It uses Debian'
 - **Package resolver** — uses temporary APT state to simulate the default and each optional profile against signed Debian Bookworm i386 repositories without changing the build host.
 - **ISO inspector** — checks ISO9660, BIOS boot metadata, live boot files and the installer launcher package inside a built image; it does not replace a VM boot test.
 - **Control Centre** — central access to desktop configuration and existing maintenance utilities; optional tools are detected before launch.
+- **Install OS-anything** — Openbox menu entry for Debian's live installer launcher; presence is checked in the ISO, but installer operation is not yet verified.
 - **Home backup** — creates and verifies a compressed archive of the user's home directory. It does not encrypt the archive.
 - **Recovery diagnostics** — read-only filesystem, block-device, systemd, journal and network information.
 - **Update helper** — runs APT metadata refresh and interactive package upgrades with administrator privileges.
