@@ -30,7 +30,7 @@ jobs:
                 live-build debootstrap xorriso squashfs-tools xz-utils cpio \
                 debian-archive-keyring dosfstools mtools syslinux-common \
                 syslinux-utils isolinux ca-certificates gnupg2 file rsync \
-                python3 procps qemu-system-x86
+                python3 procps qemu-system-x86 socat tesseract-ocr
               cat /etc/os-release
               dpkg --print-architecture
               lb --version
@@ -40,6 +40,7 @@ jobs:
               ISO="$(find . -maxdepth 1 -type f -name "*.iso" -print -quit)"
               test -n "$ISO"
               sh scripts/inspect-live-iso.sh "$ISO"
+              sh scripts/test-iso-bios-boot.sh "$ISO" 2>&1 | tee bios-boot.log
               sh scripts/test-iso-boot.sh "$ISO" 2>&1 | tee qemu-boot.log
               dpkg-query --admindir=chroot/var/lib/dpkg -W -f='${db:Status-Abbrev}\t${binary:Package}\t${Version}\t${Architecture}\n' | awk -F '\t' '$1 ~ /^ii/ { print $2 "\t" $3 "\t" $4 }' | sort -k1,1 > installed-packages.tsv
               test -s installed-packages.tsv
@@ -57,6 +58,7 @@ jobs:
             ./*.iso
             build.log
             qemu-boot.log
+            bios-boot.log
             installed-packages.tsv
             installed-packages.sha256
             iso.sha256
