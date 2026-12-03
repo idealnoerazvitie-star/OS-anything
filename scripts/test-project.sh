@@ -90,6 +90,11 @@ if grep -Fq 'screendump' scripts/test-iso-bios-boot.sh &&
 else
     fail "BIOS boot test is missing screen capture or OCR validation"
 fi
+if grep -Fq -- '-display vnc=127.0.0.1:99' scripts/test-iso-bios-boot.sh; then
+    pass "BIOS boot screenshot VNC server is bound to loopback"
+else
+    fail "BIOS boot screenshot VNC server is not restricted to loopback"
+fi
 if grep -q 'dpkg-query --admindir=chroot/var/lib/dpkg' .github/workflows/build-iso.yml &&
    grep -q 'installed-packages.tsv' .github/workflows/build-iso.yml &&
    grep -q 'installed-packages.sha256' .github/workflows/build-iso.yml; then
