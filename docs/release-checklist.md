@@ -66,6 +66,8 @@ Verify the checksum after copying the ISO to its distribution location:
 
 ## Required release tests
 
+- [x] QEMU TCG live-kernel/initramfs smoke test reaches LightDM (virtual kernel path only).
+- [ ] Boot the ISO through its actual El Torito/legacy BIOS bootloader and menu in a virtual machine.
 - [ ] ISO identified as ISO 9660 and checksum verified.
 - [ ] Legacy BIOS boot tested on at least one physical PAE-capable computer.
 - [ ] Live desktop starts and shuts down cleanly.
@@ -76,6 +78,6 @@ Verify the checksum after copying the ISO to its distribution location:
 - [ ] Backup and recovery tools tested.
 - [ ] Default and each advertised optional profile dependency-resolve and install.
 - [ ] Idle RAM, boot time and installed disk usage measured.
-- [ ] Known issues, hardware matrix, package manifest, checksums and release notes published.
+- [ ] Exact installed package/version manifest, known issues, hardware matrix, checksums and release notes published.
 
 A release is not stable until the applicable checks have been completed and their results recorded. Never test destructive installation on a disk containing data you need.
