@@ -29,7 +29,7 @@ jobs:
                 live-build debootstrap xorriso squashfs-tools xz-utils cpio \
                 debian-archive-keyring dosfstools mtools syslinux-common \
                 syslinux-utils isolinux ca-certificates gnupg2 file rsync \
-                python3 procps
+                python3 procps qemu-system-x86
               cat /etc/os-release
               dpkg --print-architecture
               lb --version
@@ -39,6 +39,7 @@ jobs:
               ISO="$(find . -maxdepth 1 -type f -name "*.iso" -print -quit)"
               test -n "$ISO"
               sh scripts/inspect-live-iso.sh "$ISO"
+              sh scripts/test-iso-boot.sh "$ISO"
               sha256sum "$ISO" | tee iso.sha256
             '
       - name: Upload ISO and build evidence
