@@ -64,3 +64,5 @@ The CI ISO workflow runs two separate QEMU checks after building and structurall
 - `scripts/test-iso-boot.sh IMAGE.iso` extracts the live kernel and initramfs, starts them under QEMU TCG with the ISO attached, and checks that systemd reaches LightDM.
 
 These checks answer different questions. The BIOS test checks that the firmware can display the ISO boot menu; the live-kernel test checks that the kernel/initramfs path reaches the display-manager service. Neither test confirms a visible graphical greeter, interactive desktop, successful installer run, GRUB installation, installed-system boot or physical hardware support. Record each result separately.
+
+The ISO workflow also exports `installed-packages.tsv` from the built chroot's dpkg database, recording the exact installed package names, versions and architectures, plus a SHA-256 checksum. A compact validation-evidence artifact stores the BIOS OCR log, live-kernel boot log, ISO checksum and package manifest separately from the large ISO artifact; this makes the evidence easier to inspect and retains it for 90 days.
