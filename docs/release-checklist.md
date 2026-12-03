@@ -69,6 +69,7 @@ Verify the checksum after copying the ISO to its distribution location:
 - [x] QEMU TCG live-kernel/initramfs smoke test reaches LightDM (virtual kernel path only).
 - [ ] Boot the ISO through its actual El Torito/legacy BIOS bootloader and menu in a virtual machine.
 - [ ] ISO identified as ISO 9660 and checksum verified.
+- [ ] QEMU legacy BIOS boot-menu screenshot/OCR test passes against the latest ISO.
 - [ ] Legacy BIOS boot tested on at least one physical PAE-capable computer.
 - [ ] Live desktop starts and shuts down cleanly.
 - [ ] Installer is present, launches and completes on a disposable test disk.
