@@ -109,7 +109,7 @@ while :; do
     if [ "$FORCE_TEXT" -eq 0 ] && command -v dialog >/dev/null 2>&1; then
         choice=$(dialog --clear --backtitle "OS-anything · Settings" --title "$TITLE" \
             --menu "Choose a category. Optional tools are identified in their descriptions." \
-            24 78 17 \
+            22 72 17 \
             appearance "Appearance and GTK themes" \
             windows "Window manager" \
             display "Display and resolution (optional)" \
