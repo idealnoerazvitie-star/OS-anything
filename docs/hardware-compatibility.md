@@ -24,3 +24,9 @@ The Hardware Compatibility Check utility reports the CPU model when available, k
 8. Record failures and workarounds, not just successful results.
 
 A result applies only to the recorded configuration. Similar model names do not guarantee identical hardware.
+
+## Virtual-machine boot validation
+
+The ISO build workflow runs a QEMU TCG smoke test after structural ISO inspection. It extracts the live kernel and initramfs from the ISO, boots them with the ISO attached as a virtual CD-ROM, and checks whether systemd starts the graphical display manager. This exercises the virtual BIOS/live-session path without writing to a virtual hard disk.
+
+A passing QEMU test does not prove that the desktop renders correctly, that the installer works, or that the image supports physical hardware. The current kernel flavour is `686-pae`; real processors must support PAE. Test legacy machines individually and keep backups before attempting installation.
