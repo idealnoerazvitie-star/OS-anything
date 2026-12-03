@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: os-anything-iso-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-i386-iso:
     runs-on: ubuntu-latest
