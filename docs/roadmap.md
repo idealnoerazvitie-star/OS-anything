@@ -106,7 +106,7 @@ This is a plan, not a claim that features already work.
 - [x] Detect optional display, input and software-management tools before launching them.
 - [x] Add a Super+I keyboard shortcut and a named desktop application entry.
 - [x] Document every Control Centre category and its safety boundaries.
-- [x] Add static tests for menu entries, launchers, audio fallback, keyboard shortcuts and package-list synchronization (latest CI: 62 checks passed, 0 failures; 22 package-list checks passed).
+- [x] Add static tests for menu entries, launchers, audio fallback, keyboard shortcuts and package-list synchronization (latest CI: 65 checks passed, 0 failures; 22 package-list checks passed).
 - [x] Verify the Control Centre launcher, script, desktop entry, Openbox menu and Super+I shortcut are included in the built ISO.
 - [ ] Test Control Centre interactively in the booted i386 live desktop.
 
