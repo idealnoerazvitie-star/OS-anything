@@ -24,7 +24,7 @@ jobs:
           docker run --privileged --rm \
             -v "$GITHUB_WORKSPACE:/workspace" \
             -w /workspace \
-            debian:bookworm bash -euxo pipefail -c '
+            debian:bookworm bash -euxo pipefail -s <<'CONTAINER_SCRIPT'
               apt-get update
               DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
                 live-build debootstrap xorriso squashfs-tools xz-utils cpio \
@@ -46,7 +46,8 @@ jobs:
               awk -F '\t' '$1 == "openbox" || $1 == "openbox:all" { found=1 } END { exit !found }' installed-packages.tsv
               sha256sum "$ISO" | tee iso.sha256
               sha256sum installed-packages.tsv | tee installed-packages.sha256
-            '
+            
+            CONTAINER_SCRIPT
       - name: Upload ISO and build evidence
         if: always()
         uses: actions/upload-artifact@v4
