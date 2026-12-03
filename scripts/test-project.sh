@@ -147,6 +147,18 @@ if grep -Fq 'label="Control Centre"' config/includes.chroot/etc/skel/.config/ope
 else
     fail "Control Centre is missing from the Openbox application menu"
 fi
+if grep -Fq 'label="Install OS-anything"' config/includes.chroot/etc/skel/.config/openbox/menu.xml &&
+   grep -Fq 'su-to-root -X -c /usr/sbin/debian-installer-launcher' config/includes.chroot/etc/skel/.config/openbox/menu.xml; then
+    pass "Openbox menu provides the Debian Installer launcher"
+else
+    fail "Openbox menu is missing the Debian Installer launcher"
+fi
+if grep -Fq 'usr/sbin/debian-installer-launcher' scripts/inspect-live-iso.sh &&
+   grep -Fq 'usr/share/applications/debian-installer-launcher.desktop' scripts/inspect-live-iso.sh; then
+    pass "ISO inspector verifies the Debian Installer executable and desktop entry"
+else
+    fail "ISO inspector is missing Debian Installer file checks"
+fi
 if [ -f config/includes.chroot/usr/share/applications/os-anything-settings.desktop ] &&
    grep -qx 'Name=OS-anything Control Centre' config/includes.chroot/usr/share/applications/os-anything-settings.desktop &&
    grep -qx 'Exec=lxterminal -e sh /usr/local/bin/os-anything-settings' config/includes.chroot/usr/share/applications/os-anything-settings.desktop; then
