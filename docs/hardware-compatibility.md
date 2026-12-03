@@ -27,6 +27,6 @@ A result applies only to the recorded configuration. Similar model names do not 
 
 ## Virtual-machine boot validation
 
-The ISO build workflow runs a QEMU TCG smoke test after structural ISO inspection. It extracts the live kernel and initramfs from the ISO, boots them with the ISO attached as a virtual CD-ROM, and checks whether systemd starts the graphical display manager. This directly boots the extracted live kernel and initramfs under QEMU TCG with the ISO attached as a virtual CD-ROM. It does not exercise the ISO bootloader or firmware menu and does not write to a virtual hard disk.
+The QEMU TCG smoke test passed in workflow run [47111880589](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47111880589). It extracted the live kernel and initramfs, attached the ISO as a virtual CD-ROM, allocated 2 GiB of RAM and used a PAE-capable virtual CPU. Systemd reached the graphical display manager after approximately 105 seconds. The test does not exercise the ISO bootloader or firmware menu and does not write to a virtual hard disk.
 
-A passing QEMU test does not prove that the desktop renders correctly, that the installer works, or that the image supports physical hardware. The current kernel flavour is `686-pae`; real processors must support PAE. Test legacy machines individually and keep backups before attempting installation.
+A passing QEMU test confirms the virtual live-kernel/initramfs path and display-manager service startup. It does not prove that the visible greeter or desktop renders correctly, that the installer works, or that the image supports physical hardware. The current kernel flavour is `686-pae`; real processors must support PAE. Test legacy machines individually and keep backups before attempting installation.
