@@ -154,6 +154,7 @@ else
     fail "Openbox menu is missing the Debian Installer launcher"
 fi
 if grep -Fq 'usr/sbin/debian-installer-launcher' scripts/inspect-live-iso.sh &&
+   grep -Fq 'usr/bin/su-to-root' scripts/inspect-live-iso.sh &&
    grep -Fq 'usr/share/applications/debian-installer-launcher.desktop' scripts/inspect-live-iso.sh; then
     pass "ISO inspector verifies the Debian Installer executable and desktop entry"
 else
