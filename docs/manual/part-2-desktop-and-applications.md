@@ -127,7 +127,7 @@ Connect one device at a time. Check whether it appears in the system report or d
 
 ## 16. OS-anything Control Centre
 
-The Openbox menu includes an **Install OS-anything** entry. It starts Debian's `debian-installer-launcher` through the `su-to-root` privilege helper. This package is designed for Debian Live systems. The ISO inspector checks the entry, executable and Debian Installer initrd payload, but the installer has not yet been launched or validated through a complete installation. Never continue to disk partitioning unless your backup is verified and the selected target disk is disposable.
+The Openbox menu includes an **Install OS-anything** entry. It starts Debian's `debian-installer-launcher` through the `su-to-root` privilege helper. This package is designed for Debian Live systems. The ISO inspector checks the entry, executable and Debian Installer initrd payload at the path expected by Debian's live launcher (`install/gtk/initrd.gz` or `install/initrd.gz`). The live and installer kernels must be compatible. The installer has not yet been launched or validated through a complete installation. Never continue to disk partitioning unless your backup is verified and the selected target disk is disposable.
 
 
 The OS-anything Control Centre is the central menu for desktop settings and common maintenance tools. On the current desktop configuration, press **Super + I** or choose **Control Centre** from the Openbox application menu. The menu uses the small Debian `dialog` program when available. If it is missing or the text mode is requested, the tool provides a numbered terminal menu instead.
