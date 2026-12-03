@@ -18,7 +18,7 @@ The [2026-12-03 development build record](releases/2026-12-03-development-build.
 
 ## Installer behavior
 
-The live-build configuration requests Debian Installer live integration using `--debian-installer live`. The first built ISO has been inspected and contains the `debian-installer-launcher` package. This confirms package presence only: the launcher has not yet been exercised and a complete installation has not been verified.
+The live-build configuration requests Debian Installer live integration using `--debian-installer live`. The built ISO inspection checks the `debian-installer-launcher` package, executable, desktop entry, privilege helper and the installer initrd path required by the live launcher. This confirms payload presence only: the launcher has not yet been exercised and a complete installation has not been verified.
 
 Before installation:
 1. Back up all important data to a separate drive and verify that the backup can be read.
