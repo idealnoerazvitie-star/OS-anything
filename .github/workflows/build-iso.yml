@@ -47,7 +47,7 @@ jobs:
               sha256sum "$ISO" | tee iso.sha256
               sha256sum installed-packages.tsv | tee installed-packages.sha256
             
-            CONTAINER_SCRIPT
+          CONTAINER_SCRIPT
       - name: Upload ISO and build evidence
         if: always()
         uses: actions/upload-artifact@v4
