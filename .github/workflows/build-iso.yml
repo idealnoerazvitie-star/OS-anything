@@ -40,7 +40,7 @@ jobs:
               ISO="$(find . -maxdepth 1 -type f -name "*.iso" -print -quit)"
               test -n "$ISO"
               sh scripts/inspect-live-iso.sh "$ISO"
-              sh scripts/test-iso-boot.sh "$ISO"
+              sh scripts/test-iso-boot.sh "$ISO" 2>&1 | tee qemu-boot.log
               sha256sum "$ISO" | tee iso.sha256
             '
       - name: Upload ISO and build evidence
@@ -51,6 +51,7 @@ jobs:
           path: |
             ./*.iso
             build.log
+            qemu-boot.log
             iso.sha256
             chroot/debootstrap/debootstrap.log
             chroot/var/log/apt/term.log
