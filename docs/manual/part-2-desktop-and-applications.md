@@ -127,6 +127,9 @@ Connect one device at a time. Check whether it appears in the system report or d
 
 ## 16. OS-anything Control Centre
 
+The Openbox menu includes an **Install OS-anything** entry. It starts Debian's `debian-installer-launcher` through the `su-to-root` privilege helper. This package is designed for Debian Live systems. The entry and executable are checked for presence in the ISO, but the installer has not yet been launched or validated through a complete installation. Never continue to disk partitioning unless your backup is verified and the selected target disk is disposable.
+
+
 The OS-anything Control Centre is the central menu for desktop settings and common maintenance tools. On the current desktop configuration, press **Super + I** or choose **Control Centre** from the Openbox application menu. The menu uses the small Debian `dialog` program when available. If it is missing or the text mode is requested, the tool provides a numbered terminal menu instead.
 
 The categories group appearance and GTK themes, Openbox window settings, display resolution, keyboard and mouse settings, desktop wallpaper, Tint2 panel configuration, keyboard shortcuts, startup applications, network connections, audio, system reports, hardware suitability, software management, updates, backups and recovery diagnostics. Some settings applications are optional and are checked before launch. If a message says that a tool is missing, enable the appropriate optional package profile in a custom image build rather than assuming the feature is broken.
