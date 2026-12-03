@@ -1,4 +1,4 @@
-name: Build OS-anything ISO (one-time integration test)
+name: Build OS-anything i386 ISO and QEMU smoke test
 
 on:
   push:
