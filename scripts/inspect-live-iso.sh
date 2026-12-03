@@ -43,6 +43,16 @@ for required in live/vmlinuz live/initrd.img live/filesystem.squashfs; do
     fi
 done
 
+installer_initrd=
+if [ -s "$tmp/mnt/install/gtk/initrd.gz" ]; then
+    installer_initrd=install/gtk/initrd.gz
+elif [ -s "$tmp/mnt/install/initrd.gz" ]; then
+    installer_initrd=install/initrd.gz
+else
+    echo "Missing Debian Installer initrd: expected install/gtk/initrd.gz or install/initrd.gz" >&2
+    exit 1
+fi
+
 status_file=$tmp/dpkg-status
 unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" var/lib/dpkg/status > "$status_file"
 for package in debian-installer-launcher dialog menu sudo; do
@@ -75,6 +85,7 @@ unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/men
 echo "ISO inspection passed:"
 echo "- ISO9660 filesystem and El Torito boot record present"
 echo "- Live kernel, initramfs and squashfs present"
+echo "- Debian Installer initrd present: $installer_initrd"
 echo "- Debian Installer launcher, menu, sudo and dialog packages installed"
 echo "- Debian Installer launcher executable and desktop entry present"
 echo "- Openbox menu contains the explicit Install OS-anything entry"
