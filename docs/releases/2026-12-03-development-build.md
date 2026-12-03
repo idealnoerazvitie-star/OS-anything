@@ -45,4 +45,4 @@ The beginner manual contains 62 chapters across four parts. GitHub Actions gener
 
 ## Latest source-quality verification
 
-The expanded Control Centre and package checks passed in [Project quality checks run 47113185966](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47113185966): 62 static/smoke checks and 22 package-list checks, with zero failures. This is source-level CI evidence; it is not a graphical runtime or physical-hardware test.
+The expanded Control Centre, Docker heredoc and package-manifest checks passed in [Project quality checks run 47114434795](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47114434795): 65 static/smoke checks and 22 package-list checks, with zero failures. The latest manual PDF workflow [47114339422](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47114339422) also completed successfully and verified 63 A4 pages. This is source-level CI evidence; it is not a graphical runtime or physical-hardware test.
