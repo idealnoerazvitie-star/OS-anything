@@ -93,4 +93,14 @@ This is a plan, not a claim that features already work.
 - [ ] Boot-test live mode and the installer in a BIOS virtual machine.
 - [ ] Test installation to a disposable virtual disk and boot the installed system.
 
+## Stage 11 — Control Centre and Settings
+- [x] Replace the small settings menu with a central Control Centre covering desktop, display, input, network, audio and maintenance tools.
+- [x] Add a dialog-based menu with a plain terminal fallback.
+- [x] Add settings for appearance, Openbox, wallpaper, Tint2, shortcuts and startup applications.
+- [x] Detect optional display, input and software-management tools before launching them.
+- [x] Add a Super+I keyboard shortcut and a named desktop application entry.
+- [x] Document every Control Centre category and its safety boundaries.
+- [x] Add static tests for menu entries, launchers and package-list synchronization.
+- [ ] Test Control Centre interactively in the built i386 live desktop.
+
 A feature is complete only when implemented, tested and documented accurately.
