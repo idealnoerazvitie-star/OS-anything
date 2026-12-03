@@ -198,8 +198,8 @@ def build(output: Path) -> int:
         if in_code:
             flush_code()
 
-    if chapter_count < 60:
-        raise SystemExit(f"Expected at least 60 chapters, found {chapter_count}")
+    if chapter_count != 62:
+        raise SystemExit(f"Expected exactly 62 chapters, found {chapter_count}")
 
     output.parent.mkdir(parents=True, exist_ok=True)
 
