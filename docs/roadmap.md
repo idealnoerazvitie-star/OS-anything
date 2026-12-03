@@ -52,6 +52,7 @@ This is a plan, not a claim that features already work.
 - [x] Add release notes template and hardware compatibility matrix.
 - [x] Add GitHub Actions static quality workflow.
 - [x] Build the ISO and verify the Debian Installer launcher package is present in the live filesystem.
+- [x] Add an explicit Install OS-anything entry to the Openbox menu and extend ISO inspection to check its executable and desktop entry.
 - [ ] Launch the installer and verify a complete installation to a disposable virtual disk.
 - [ ] Test legacy BIOS boot, installed-system boot and GRUB on physical hardware.
 - [ ] Complete reproducible build, package resolution and release smoke tests.
@@ -89,6 +90,7 @@ This is a plan, not a claim that features already work.
 
 ## Stage 10 — First complete OS integration
 - [x] Add the Debian Installer desktop launcher package alongside the existing live-installer configuration.
+- [x] Expose the installer launcher in the Openbox application menu with privilege elevation.
 - [x] Add an isolated APT resolver for the default package set and every optional profile, targeting Bookworm i386.
 - [x] Keep package-resolution checks isolated from the build host's APT sources, package database and installed packages.
 - [x] Run package-resolution validation as part of GitHub Actions and before a local ISO build.
