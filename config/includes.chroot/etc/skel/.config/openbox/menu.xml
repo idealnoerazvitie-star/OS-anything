@@ -5,6 +5,7 @@
     <item label="File Manager"><action name="Execute"><command>pcmanfm</command></action></item>
     <item label="Text Editor"><action name="Execute"><command>mousepad</command></action></item>
     <item label="Software Manager"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-software</command></action></item>
+    <item label="Install OS-anything"><action name="Execute"><command>su-to-root -X -c /usr/sbin/debian-installer-launcher</command></action></item>
     <item label="Control Centre"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-settings</command></action></item>
     <item label="Home Backup"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-backup</command></action></item>
     <item label="Recovery Diagnostics"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-recovery</command></action></item>
