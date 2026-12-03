@@ -61,7 +61,7 @@ This is a plan, not a claim that features already work.
 - [x] Add a dedicated documentation page and companion technical references.
 - [x] Add conceptual system, installation-safety and profile-flow diagrams.
 - [x] Expand website explanations of desktop, utilities, hardware limits and release status.
-- [ ] Typeset the manual as a PDF and verify the actual 50–60-page count.
+- [x] Typeset the 62-chapter manual as a PDF and verify the actual page count (63 A4 pages in the latest successful CI export).
 - [ ] Capture genuine screenshots from a built and tested ISO; do not use mock screenshots.
 - [x] Publish documentation and support links; publish download pages only after a real release exists.
 
