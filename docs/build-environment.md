@@ -54,3 +54,13 @@ Only after the preflight checks pass, run:
 Review the full build output. The one-time GitHub Actions build workflow also runs `scripts/inspect-live-iso.sh` against the generated image. That inspection checks ISO9660, an El Torito boot record, the live kernel, initramfs, squashfs and the Debian Installer desktop-launcher package in the live filesystem. It is an image-content check, not a boot test. Do not publish an ISO if package resolution fails or if the installer, bootloader or initramfs is missing. Record the exact build host, live-build version, enabled profiles, build log and resulting ISO checksum.
 
 The latest Debian Bookworm i386 hybrid ISO build completed successfully in [QEMU-enabled workflow run 47111880589](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47111880589). Structural inspection found the ISO9660 filesystem, El Torito boot metadata, live kernel, initramfs, squashfs, Debian Installer launcher package and Stage 11 Control Centre files. The ISO SHA-256 is `773ed998b1d89121665f37b504cb9b44665b7cab2659dbd03ebdaaebe197e847`; [download the ISO artifact and evidence](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47111880589/artifacts/15723127861). The workflow then booted the extracted live kernel/initramfs under QEMU TCG with 2 GiB RAM and a PAE-capable virtual CPU; systemd reached LightDM after approximately 105 seconds. This validates the live-kernel path only, not the ISO bootloader, visible graphical session, installer, installed-system boot or physical hardware.
+
+
+## Virtual boot smoke tests
+
+The CI ISO workflow runs two separate QEMU checks after building and structurally inspecting the image:
+
+- `scripts/test-iso-bios-boot.sh IMAGE.iso` starts the ISO through a virtual legacy BIOS, captures the virtual framebuffer through the QEMU monitor and uses Tesseract OCR to look for the Debian live boot screen. The workflow installs `qemu-system-x86`, `socat` and `tesseract-ocr` for this check.
+- `scripts/test-iso-boot.sh IMAGE.iso` extracts the live kernel and initramfs, starts them under QEMU TCG with the ISO attached, and checks that systemd reaches LightDM.
+
+These checks answer different questions. The BIOS test checks that the firmware can display the ISO boot menu; the live-kernel test checks that the kernel/initramfs path reaches the display-manager service. Neither test confirms a visible graphical greeter, interactive desktop, successful installer run, GRUB installation, installed-system boot or physical hardware support. Record each result separately.
