@@ -62,7 +62,7 @@ The project still needs a security-maintenance and migration plan for its Debian
 - `website/` — project website and documentation portal
 
 ## Testing and release status
-The first Debian Bookworm i386 hybrid ISO was built in GitHub Actions and passed structural inspection: ISO9660, El Torito boot metadata, live kernel, initramfs, squashfs and the Debian Installer launcher package were found. The build artifact and evidence are available from [the build workflow](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47037390243). This does not prove that the ISO boots or that the installer completes.
+The first Debian Bookworm i386 hybrid ISO was built successfully in GitHub Actions and passed structural inspection: ISO9660, El Torito boot metadata, live kernel, initramfs, squashfs, Debian Installer launcher and Stage 11 Control Centre files were found. [Download the temporary ISO artifact and view its build evidence](https://github.com/idealnoerazvitie-star/OS-anything/actions/runs/47107292554). Artifact retention is 14 days. SHA-256: `eb3fa44b431248226b9da415255c4b51a1669d6fc4271ef394b466adb1153016`. This does not prove that the bootloader, live desktop or installer works.
 
 Static checks validate shell syntax, XML, desktop-entry metadata, launcher paths, package-list syntax, Control Centre menu entries and selected read-only utilities. Package resolution checks the default image and optional profiles against signed Debian Bookworm i386 repositories. They cannot prove graphics, networking, installer operation or physical hardware compatibility.
 
