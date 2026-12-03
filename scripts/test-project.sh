@@ -77,6 +77,13 @@ if grep -q 'Reached target.*Graphical Interface' scripts/test-iso-boot.sh && gre
 else
     fail "QEMU smoke test is missing LightDM or graphical target markers"
 fi
+if grep -q 'dpkg-query --admindir=chroot/var/lib/dpkg' .github/workflows/build-iso.yml &&
+   grep -q 'installed-packages.tsv' .github/workflows/build-iso.yml &&
+   grep -q 'installed-packages.sha256' .github/workflows/build-iso.yml; then
+    pass "ISO workflow records and checksums the exact installed package manifest"
+else
+    fail "ISO workflow is missing the installed package manifest evidence"
+fi
 
 settings_output=$(sh scripts/os-anything-settings.sh --list)
 for option in appearance windows display keyboard desktop panel shortcuts startup network audio report hardware software updates backup recovery exit; do
