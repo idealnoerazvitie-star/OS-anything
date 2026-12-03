@@ -1,1 +1,1 @@
-Final QEMU marker fix: detect systemd's ANSI-colored LightDM start line and verify live-kernel boot.
+Rebuild after verified QEMU live-kernel boot; retain qemu-boot.log in build evidence.
