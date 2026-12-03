@@ -1,4 +1,5 @@
 # Optional administration and display tools.
 synaptic
 lxrandr
+lxinput
 smartmontools
