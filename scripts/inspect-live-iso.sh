@@ -11,7 +11,7 @@ if [ ! -f "$ISO" ]; then
     echo "ISO file not found: $ISO" >&2
     exit 1
 fi
-for tool in file xorriso mount umount unsquashfs grep; do
+for tool in file xorriso mount umount unsquashfs grep gzip; do
     command -v "$tool" >/dev/null 2>&1 || {
         echo "Required inspection tool is missing: $tool" >&2
         exit 1
@@ -52,6 +52,7 @@ else
     echo "Missing Debian Installer initrd: expected install/gtk/initrd.gz or install/initrd.gz" >&2
     exit 1
 fi
+gzip -t "$tmp/mnt/$installer_initrd"
 
 status_file=$tmp/dpkg-status
 unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" var/lib/dpkg/status > "$status_file"
@@ -85,7 +86,7 @@ unsquashfs -cat "$tmp/mnt/live/filesystem.squashfs" etc/skel/.config/openbox/men
 echo "ISO inspection passed:"
 echo "- ISO9660 filesystem and El Torito boot record present"
 echo "- Live kernel, initramfs and squashfs present"
-echo "- Debian Installer initrd present: $installer_initrd"
+echo "- Debian Installer initrd present and gzip integrity check passed: $installer_initrd"
 echo "- Debian Installer launcher, menu, sudo and dialog packages installed"
 echo "- Debian Installer launcher executable and desktop entry present"
 echo "- Openbox menu contains the explicit Install OS-anything entry"
