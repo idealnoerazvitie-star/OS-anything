@@ -1,1 +1,1 @@
-Final Stage 11 integration: current Control Centre audio selection, 62-page manual documentation, structural ISO inspection and optimized QEMU TCG live-kernel boot test with systemd serial status.
+Final QEMU marker fix: detect systemd's ANSI-colored LightDM start line and verify live-kernel boot.
