@@ -70,6 +70,7 @@ Do not install this development image on a computer containing important data. A
 
 ## Documentation and links
 - [User manual index](docs/user-guide.md)
+- [Download the 60+ page manual PDF (latest workflow artifact)](https://github.com/idealnoerazvitie-star/OS-anything/actions/workflows/manual-pdf.yml)
 - [Control Centre guide](docs/control-centre.md)
 - [Build environment and package validation](docs/build-environment.md)
 - [Website](https://idealnoerazvitie-star.github.io/OS-anything/)
